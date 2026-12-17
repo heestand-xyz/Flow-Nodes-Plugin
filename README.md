@@ -1,6 +1,6 @@
 # Flow Nodes
 
-Get help building flows in [Flow Nodes](https://flownodes.app) on iPhone, iPad, Mac, and Vision Pro. The plugin gives your AI assistant a searchable node catalog and app guides so it can suggest nodes, name the ports to connect, and explain which properties to adjust.
+Get help building flows in [Flow Nodes](https://flownodes.app) on iPhone, iPad, Mac, and Vision Pro. The plugin gives your AI assistant a searchable node catalog and app guides so it can suggest nodes, in and outlet to connect, and explain which properties to adjust.
 
 ## Install with AI
 
