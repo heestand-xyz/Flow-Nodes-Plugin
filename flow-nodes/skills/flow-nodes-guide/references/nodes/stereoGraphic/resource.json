@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "familyName": "Stereo Graphic",
+  "parentName": "Resource",
+  "nodes": [
+    {
+      "complexity": "basic",
+      "docs": "Join left and right graphics of matching resolution and bit depth. Write through the stereo binding to update both eye sources.",
+      "familyName": "Stereo Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Left",
+          "typeName": "leftGraphicIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Right",
+          "typeName": "rightGraphicIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Construct",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphic",
+          "typeName": "stereoGraphicOut",
+          "valueType": "raw:stereoGraphic",
+          "way": "out"
+        }
+      ],
+      "parentName": "Resource",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "Stereo",
+        "Spatial Photo"
+      ],
+      "typePath": "node:stereoGraphic:resource:construct",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/stereoGraphic/resource/construct"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Store an ordered list of stereo graphics. Import pairs or edit them through the list binding.",
+      "familyName": "Stereo Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Clear",
+          "typeName": "clearIn",
+          "valueType": "raw:action",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "List State",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "multi",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphics",
+          "typeName": "stereoGraphicsBindingOut",
+          "valueType": "raw:stereoGraphic",
+          "way": "out"
+        }
+      ],
+      "parentName": "Resource",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "info": "Remove all stored stereo graphics.",
+          "isHidden": false,
+          "name": "Clear",
+          "type": "action",
+          "typeName": "clear"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Stereo",
+        "Spatial Photo"
+      ],
+      "typePath": "node:stereoGraphic:resource:listState",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/stereoGraphic/resource/listState"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Read the resolution of one eye, bit depth, camera baseline, horizontal field of view and disparity adjustment. For a pair without spatial metadata, the outputs use a 64 mm baseline, a 60° horizontal field of view and zero disparity adjustment.",
+      "familyName": "Stereo Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The incoming stereo pair.",
+          "level": "external",
+          "name": "Stereo Graphic",
+          "typeName": "stereoGraphicIn",
+          "valueType": "raw:stereoGraphic",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Metadata",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The full resolution of one eye in pixels.",
+          "level": "external",
+          "name": "Resolution",
+          "typeName": "resolutionOut",
+          "valueType": "raw:core:size",
+          "way": "out"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The number of bits per channel in each eye.",
+          "level": "external",
+          "name": "Bit Depth",
+          "typeName": "bitsOut",
+          "valueType": "raw:core:int",
+          "way": "out"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance between the left and right cameras in millimeters. Defaults to 64 mm when spatial metadata is missing.",
+          "level": "external",
+          "name": "Camera Baseline",
+          "typeName": "cameraBaselineOut",
+          "valueType": "raw:core:float",
+          "way": "out"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The horizontal field of view of each camera. Defaults to 60 degrees when spatial metadata is missing.",
+          "level": "external",
+          "name": "Horizontal Field of View",
+          "typeName": "horizontalFieldOfViewOut",
+          "valueType": "raw:core:angle",
+          "way": "out"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The horizontal adjustment as a fraction of image width. Zero when spatial metadata is missing.",
+          "level": "external",
+          "name": "Disparity Adjustment",
+          "typeName": "disparityAdjustmentOut",
+          "valueType": "raw:core:float",
+          "way": "out"
+        }
+      ],
+      "parentName": "Resource",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "Stereo",
+        "Spatial Photo",
+        "Camera",
+        "Calibration"
+      ],
+      "typePath": "node:stereoGraphic:resource:metadata",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/stereoGraphic/resource/metadata"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Store a stereo graphic.",
+      "familyName": "Stereo Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Clear",
+          "typeName": "clearIn",
+          "valueType": "raw:action",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "State",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphic",
+          "typeName": "stereoGraphicBindingOut",
+          "valueType": "raw:stereoGraphic",
+          "way": "out"
+        }
+      ],
+      "parentName": "Resource",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "info": "Removes the stored stereo graphic from the node.",
+          "isHidden": false,
+          "name": "Clear",
+          "type": "action",
+          "typeName": "clear"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Store",
+        "Left",
+        "Right",
+        "Stereo"
+      ],
+      "typePath": "node:stereoGraphic:resource:state",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/stereoGraphic/resource/state"
+    }
+  ]
+}

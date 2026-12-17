@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "familyName": "Stereo Graphic",
+  "parentName": "Modifier",
+  "nodes": [
+    {
+      "complexity": "basic",
+      "docs": "Pass an ordered list of stereo graphics through the graph and forward list edits to its source.",
+      "familyName": "Stereo Graphic",
+      "inLets": [
+        {
+          "capacity": "multi",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphics",
+          "typeName": "stereoGraphicsIn",
+          "valueType": "raw:stereoGraphic",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "List Relay",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "multi",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphics",
+          "typeName": "stereoGraphicsOut",
+          "valueType": "raw:stereoGraphic",
+          "way": "out"
+        }
+      ],
+      "parentName": "Modifier",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "Stereo",
+        "Spatial Photo"
+      ],
+      "typePath": "node:stereoGraphic:modifier:listRelay",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/stereoGraphic/modifier/listRelay"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Pass a stereo graphic through the graph and forward binding edits to its source.",
+      "familyName": "Stereo Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphic",
+          "typeName": "stereoGraphicIn",
+          "valueType": "raw:stereoGraphic",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Relay",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphic",
+          "typeName": "stereoGraphicOut",
+          "valueType": "raw:stereoGraphic",
+          "way": "out"
+        }
+      ],
+      "parentName": "Modifier",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "Stereo",
+        "Spatial Photo"
+      ],
+      "typePath": "node:stereoGraphic:modifier:relay",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/stereoGraphic/modifier/relay"
+    }
+  ]
+}

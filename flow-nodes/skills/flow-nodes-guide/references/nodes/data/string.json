@@ -73,6 +73,7 @@
             "core:rect3D",
             "core:size",
             "core:size3D",
+            "core:stereoCamera",
             "core:string",
             "core:transform",
             "core:transform3D",
@@ -199,6 +200,7 @@
             "core:rect3D",
             "core:size",
             "core:size3D",
+            "core:stereoCamera",
             "core:string",
             "core:transform",
             "core:transform3D",
@@ -606,6 +608,7 @@
             "core:rect3D",
             "core:size",
             "core:size3D",
+            "core:stereoCamera",
             "core:string",
             "core:transform",
             "core:transform3D",
@@ -896,6 +899,7 @@
             "core:rect3D",
             "core:size",
             "core:size3D",
+            "core:stereoCamera",
             "core:string",
             "core:transform",
             "core:transform3D",
@@ -1838,25 +1842,6 @@
       "familyName": "Data",
       "inLets": [
         {
-          "capacity": "multi",
-          "direction": "direct",
-          "level": "external",
-          "name": "Path",
-          "typeName": "pathIn",
-          "valueType": "raw:core:string",
-          "way": "in"
-        },
-        {
-          "capacity": "lex",
-          "direction": "direct",
-          "keyType": "raw:core:string",
-          "level": "external",
-          "name": "Query Components",
-          "typeName": "queryComponentsIn",
-          "valueType": "raw:core:string",
-          "way": "in"
-        },
-        {
           "capacity": "mono",
           "direction": "direct",
           "info": "The URL scheme, such as https.",
@@ -1873,6 +1858,25 @@
           "level": "external",
           "name": "Host",
           "typeName": "hostIn",
+          "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "level": "external",
+          "name": "Path",
+          "typeName": "pathIn",
+          "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "lex",
+          "direction": "direct",
+          "keyType": "raw:core:string",
+          "level": "external",
+          "name": "Query Components",
+          "typeName": "queryComponentsIn",
           "valueType": "raw:core:string",
           "way": "in"
         },

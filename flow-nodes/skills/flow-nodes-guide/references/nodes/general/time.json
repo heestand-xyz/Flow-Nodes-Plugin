@@ -994,15 +994,6 @@
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Repeat",
-          "typeName": "isRepeatingIn",
-          "valueType": "raw:core:bool",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
           "name": "Start",
           "typeName": "startActionIn",
           "valueType": "raw:action",
@@ -1024,6 +1015,15 @@
           "name": "Stop",
           "typeName": "stopActionIn",
           "valueType": "raw:action",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Repeat",
+          "typeName": "isRepeatingIn",
+          "valueType": "raw:core:bool",
           "way": "in"
         }
       ],

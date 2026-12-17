@@ -22,7 +22,7 @@ This guide will show you how to render, animate and post process some cloned cub
 
 Start by creating a Cube geometry node.
 
-[Cube](../nodes/geometry/shape.json) (`node:geometry:shape:cube2`)
+[Box](../nodes/geometry/shape.json) (`node:geometry:shape:cube2`)
 
 ## Clone the Cube
 

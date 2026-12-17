@@ -235,6 +235,26 @@
           "name": "Alignment",
           "type": "stringEnum",
           "typeName": "alignment"
+        },
+        {
+          "defaultEnumCase": {
+            "name": "Linear",
+            "typeName": "linear"
+          },
+          "enumCases": [
+            {
+              "name": "Linear",
+              "typeName": "linear"
+            },
+            {
+              "name": "Nearest",
+              "typeName": "nearest"
+            }
+          ],
+          "isHidden": false,
+          "name": "Interpolation",
+          "type": "typedEnum",
+          "typeName": "interpolation"
         }
       ],
       "replacesTypePaths": [],
@@ -988,6 +1008,26 @@
           "name": "Extend Mode",
           "type": "stringEnum",
           "typeName": "extendMode"
+        },
+        {
+          "defaultEnumCase": {
+            "name": "Linear",
+            "typeName": "linear"
+          },
+          "enumCases": [
+            {
+              "name": "Linear",
+              "typeName": "linear"
+            },
+            {
+              "name": "Nearest",
+              "typeName": "nearest"
+            }
+          ],
+          "isHidden": false,
+          "name": "Interpolation",
+          "type": "typedEnum",
+          "typeName": "interpolation"
         }
       ],
       "replacesTypePaths": [],
@@ -2621,15 +2661,6 @@
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Transparent",
-          "typeName": "isTransparentIn",
-          "valueType": "raw:core:bool",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
           "name": "Luma Gamma",
           "typeName": "lumaGammaIn",
           "valueType": "raw:core:float",
@@ -2809,31 +2840,6 @@
           "type": "variable",
           "typeName": "scaleSize",
           "valueType": "raw:core:size"
-        },
-        {
-          "defaultValue": false,
-          "inLetTypeName": "isTransparentIn",
-          "isHidden": false,
-          "maximumValue": {
-            "constantValue": true,
-            "coreType": "bool",
-            "mode": {
-              "constant": {}
-            },
-            "type": "variable"
-          },
-          "minimumValue": {
-            "constantValue": false,
-            "coreType": "bool",
-            "mode": {
-              "constant": {}
-            },
-            "type": "variable"
-          },
-          "name": "Transparent",
-          "type": "variable",
-          "typeName": "isTransparent",
-          "valueType": "raw:core:bool"
         },
         {
           "defaultEnumCase": {
@@ -3643,6 +3649,26 @@
           "name": "Extend Mode",
           "type": "stringEnum",
           "typeName": "extendMode"
+        },
+        {
+          "defaultEnumCase": {
+            "name": "Linear",
+            "typeName": "linear"
+          },
+          "enumCases": [
+            {
+              "name": "Linear",
+              "typeName": "linear"
+            },
+            {
+              "name": "Nearest",
+              "typeName": "nearest"
+            }
+          ],
+          "isHidden": false,
+          "name": "Interpolation",
+          "type": "typedEnum",
+          "typeName": "interpolation"
         }
       ],
       "replacesTypePaths": [],

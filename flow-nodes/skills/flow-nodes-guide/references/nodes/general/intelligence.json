@@ -170,6 +170,36 @@
       "inLets": [
         {
           "capacity": "mono",
+          "direction": "direct",
+          "info": "Define the model’s intended behavior on prompts. (Optional)",
+          "level": "external",
+          "name": "Instructions",
+          "typeName": "instructionsIn",
+          "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "A text describing what to generate.",
+          "level": "external",
+          "name": "Prompt",
+          "typeName": "promptIn",
+          "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Temperature controls randomness in model responses: values below 1.0 make answers more confident and focused; values above 1.0 increase creativity and variety. This value should be between 0.0 and 2.0.",
+          "level": "external",
+          "name": "Temperature",
+          "typeName": "temperatureIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
           "direction": "binding",
           "level": "external",
           "name": "Generable",
@@ -197,36 +227,6 @@
           ],
           "typeName": "generableIn",
           "valueType": "generic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "Define the model’s intended behavior on prompts. (Optional)",
-          "level": "external",
-          "name": "Instructions",
-          "typeName": "instructionsIn",
-          "valueType": "raw:core:string",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "A text describing what to generate.",
-          "level": "external",
-          "name": "Prompt",
-          "typeName": "promptIn",
-          "valueType": "raw:core:string",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "Temperature controls randomness in model responses: values below 1.0 make answers more confident and focused; values above 1.0 increase creativity and variety. This value should be between 0.0 and 2.0.",
-          "level": "external",
-          "name": "Temperature",
-          "typeName": "temperatureIn",
-          "valueType": "raw:core:float",
           "way": "in"
         },
         {
@@ -320,6 +320,36 @@
       "familyName": "General",
       "inLets": [
         {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Define the model’s intended behavior on prompts. (Optional)",
+          "level": "external",
+          "name": "Instructions",
+          "typeName": "instructionsIn",
+          "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "A text describing what to generate.",
+          "level": "external",
+          "name": "Prompt",
+          "typeName": "promptIn",
+          "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Temperature controls randomness in model responses: values below 1.0 make answers more confident and focused; values above 1.0 increase creativity and variety. This value should be between 0.0 and 2.0.",
+          "level": "external",
+          "name": "Temperature",
+          "typeName": "temperatureIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
           "capacity": "multi",
           "direction": "binding",
           "level": "external",
@@ -348,36 +378,6 @@
           ],
           "typeName": "generablesIn",
           "valueType": "generic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "Define the model’s intended behavior on prompts. (Optional)",
-          "level": "external",
-          "name": "Instructions",
-          "typeName": "instructionsIn",
-          "valueType": "raw:core:string",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "A text describing what to generate.",
-          "level": "external",
-          "name": "Prompt",
-          "typeName": "promptIn",
-          "valueType": "raw:core:string",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "Temperature controls randomness in model responses: values below 1.0 make answers more confident and focused; values above 1.0 increase creativity and variety. This value should be between 0.0 and 2.0.",
-          "level": "external",
-          "name": "Temperature",
-          "typeName": "temperatureIn",
-          "valueType": "raw:core:float",
           "way": "in"
         },
         {
@@ -481,6 +481,36 @@
         },
         {
           "capacity": "mono",
+          "direction": "direct",
+          "info": "Define the model’s intended behavior on prompts. (Optional)",
+          "level": "external",
+          "name": "Instructions",
+          "typeName": "instructionsIn",
+          "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "A text describing what to generate from the image.",
+          "level": "external",
+          "name": "Prompt",
+          "typeName": "promptIn",
+          "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Temperature controls randomness in model responses: values below 1.0 make answers more confident and focused; values above 1.0 increase creativity and variety. This value should be between 0.0 and 2.0.",
+          "level": "external",
+          "name": "Temperature",
+          "typeName": "temperatureIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
           "direction": "binding",
           "level": "external",
           "name": "Generable",
@@ -508,36 +538,6 @@
           ],
           "typeName": "generableIn",
           "valueType": "generic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "Define the model’s intended behavior on prompts. (Optional)",
-          "level": "external",
-          "name": "Instructions",
-          "typeName": "instructionsIn",
-          "valueType": "raw:core:string",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "A text describing what to generate from the image.",
-          "level": "external",
-          "name": "Prompt",
-          "typeName": "promptIn",
-          "valueType": "raw:core:string",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "Temperature controls randomness in model responses: values below 1.0 make answers more confident and focused; values above 1.0 increase creativity and variety. This value should be between 0.0 and 2.0.",
-          "level": "external",
-          "name": "Temperature",
-          "typeName": "temperatureIn",
-          "valueType": "raw:core:float",
           "way": "in"
         },
         {
@@ -642,21 +642,21 @@
         },
         {
           "capacity": "mono",
-          "direction": "binding",
-          "level": "external",
-          "name": "Result",
-          "typeName": "resultIn",
-          "valueType": "raw:graphic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
           "direction": "direct",
           "info": "A text description of the image to create.",
           "level": "external",
           "name": "Concept",
           "typeName": "conceptIn",
           "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Result",
+          "typeName": "resultIn",
+          "valueType": "raw:graphic",
           "way": "in"
         },
         {

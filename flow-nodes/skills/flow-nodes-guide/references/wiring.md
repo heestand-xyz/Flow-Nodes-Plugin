@@ -32,6 +32,12 @@ Different value types may need a direct conversion or a specialized/manual conve
 
 Generic streams resolve from the graph. A generic node connected elsewhere may already be constrained. Conflicting constraints or an unsupported raw type can prevent a connection even when the two visible labels appear generic. For ordinary workflows, prefer explicitly typed State/Relay nodes to make the intended type clear.
 
+When explaining an existing conversion, check the exact [General / Generic record](nodes/general/generic.json). Auto Convert (`node:general:generic:convert`) takes one value and returns one value. Auto Convert List (`convertList`) converts a list to a list. Auto Convert to List (`convertToList`) splits a value into a list. Auto Convert from List (`convertFromList`) combines a list into one value. Each requires a supported conversion for the particular types.
+
+## Variable Arrays
+
+A `variableArray` property has one Multi inlet, identified by `inLetTypeName`. The whole list shares a mode. For example, [Graphic / Shape / Polyline](nodes/graphic/shape.json) (`node:graphic:shape:polyline`) accepts Points through `pointsIn` and Dash through `dashIn`. Check `defaultVariableArray` and `defaultVariableMode` before suggesting edits. See [Variable Properties](articles/info-variable-properties.md) and [Script Reference](articles/scripts-reference.md) for evaluated reads and constant-mode writes.
+
 ## Containers
 
 An Edit map's external **Array In** accepts the list. Inside, **Element Out** supplies the current element, **Index** supplies its index, and **Element In** receives the edited result. The external **Array Out** supplies the resulting list. Do not connect the external array port where an internal per-element port is required.

@@ -12,15 +12,6 @@
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Path",
-          "typeName": "pathIn",
-          "valueType": "raw:vector",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
           "name": "Detail",
           "typeName": "detailIn",
           "valueType": "raw:core:int",
@@ -51,6 +42,15 @@
           "name": "Twist",
           "typeName": "twistIn",
           "valueType": "raw:core:angle",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Path",
+          "typeName": "pathIn",
+          "valueType": "raw:vector",
           "way": "in"
         }
       ],
@@ -126,15 +126,6 @@
         {
           "capacity": "mono",
           "direction": "direct",
-          "level": "external",
-          "name": "Path",
-          "typeName": "pathIn",
-          "valueType": "raw:vector",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
           "info": "The point detail used when converting the input vector path to a Euclid profile path.",
           "level": "external",
           "name": "Detail",
@@ -160,6 +151,15 @@
           "name": "Slices",
           "typeName": "slicesIn",
           "valueType": "raw:core:int",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Path",
+          "typeName": "pathIn",
+          "valueType": "raw:vector",
           "way": "in"
         }
       ],

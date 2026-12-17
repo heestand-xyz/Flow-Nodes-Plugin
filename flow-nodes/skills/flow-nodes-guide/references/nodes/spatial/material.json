@@ -5,16 +5,16 @@
   "nodes": [
     {
       "complexity": "basic",
-      "docs": "Creates a simple material based on a tint color and an optional graphic.",
+      "docs": "Creates an unlit material that shows how far a surface is from a distance field. Low maps to black and High maps to white, so by default luminance equals distance. Set Low above High to reverse the gradient, or make them equal for a hard cut. Apply the material to geometry or another distance field with the Texture node. On a plane, the material shows a slice of the field. Render it with the 3D Render node.",
       "familyName": "3D Spatial",
       "inLets": [
         {
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Graphic",
-          "typeName": "graphicIn",
-          "valueType": "raw:graphic",
+          "name": "Distance Field",
+          "typeName": "distanceFieldIn",
+          "valueType": "raw:distanceField",
           "way": "in"
         },
         {
@@ -24,6 +24,193 @@
           "name": "Tint",
           "typeName": "colorIn",
           "valueType": "raw:core:color",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance mapped to black. Distances inside the field are negative. Set Low above High to reverse the gradient.",
+          "level": "external",
+          "name": "Low",
+          "typeName": "lowIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance mapped to white. Equal Low and High distances give a hard cut.",
+          "level": "external",
+          "name": "High",
+          "typeName": "highIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Limit the luminance to black and white. Turn off to keep values below zero and above one, and render with at least 16 bits.",
+          "level": "external",
+          "name": "Clamp",
+          "typeName": "clampIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Distance",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Material",
+          "typeName": "materialOut",
+          "valueType": "raw:material",
+          "way": "out"
+        }
+      ],
+      "parentName": "Material",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": {
+            "blue": 1,
+            "green": 1,
+            "opacity": 1,
+            "red": 1
+          },
+          "inLetTypeName": "colorIn",
+          "isHidden": false,
+          "name": "Tint",
+          "type": "variable",
+          "typeName": "color",
+          "valueType": "raw:core:color"
+        },
+        {
+          "defaultValue": 0,
+          "inLetTypeName": "lowIn",
+          "info": "The distance mapped to black. Distances inside the field are negative. Set Low above High to reverse the gradient.",
+          "isHidden": false,
+          "maximumValue": {
+            "constantValue": 1,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "constantValue": -1,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Low",
+          "type": "variable",
+          "typeName": "low",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": 1,
+          "inLetTypeName": "highIn",
+          "info": "The distance mapped to white. Equal Low and High distances give a hard cut.",
+          "isHidden": false,
+          "maximumValue": {
+            "constantValue": 1,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "constantValue": -1,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "High",
+          "type": "variable",
+          "typeName": "high",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": true,
+          "inLetTypeName": "clampIn",
+          "info": "Limit the luminance to black and white. Turn off to keep values below zero and above one, and render with at least 16 bits.",
+          "isHidden": false,
+          "name": "Clamp",
+          "type": "variable",
+          "typeName": "clamp",
+          "valueType": "raw:core:bool"
+        },
+        {
+          "defaultEnumCase": {
+            "name": "World",
+            "typeName": "world"
+          },
+          "enumCases": [
+            {
+              "name": "World",
+              "typeName": "world"
+            },
+            {
+              "name": "Local",
+              "typeName": "local"
+            }
+          ],
+          "info": "World keeps the field in place as the surface moves through it. Local moves the field with the surface.",
+          "isHidden": false,
+          "name": "Space",
+          "type": "typedEnum",
+          "typeName": "space"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Material",
+        "3D",
+        "Render",
+        "SDF",
+        "Distance",
+        "Luminance",
+        "Slice"
+      ],
+      "typePath": "node:spatial:material:distance",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/material/distance"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Creates a simple material based on a tint color and an optional graphic.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Tint",
+          "typeName": "colorIn",
+          "valueType": "raw:core:color",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Graphic",
+          "typeName": "graphicIn",
+          "valueType": "raw:graphic",
           "way": "in"
         }
       ],
@@ -84,18 +271,18 @@
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Graphic",
-          "typeName": "graphicIn",
-          "valueType": "raw:graphic",
+          "name": "Tint",
+          "typeName": "colorIn",
+          "valueType": "raw:core:color",
           "way": "in"
         },
         {
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Tint",
-          "typeName": "colorIn",
-          "valueType": "raw:core:color",
+          "name": "Graphic",
+          "typeName": "graphicIn",
+          "valueType": "raw:graphic",
           "way": "in"
         }
       ],

@@ -5,11 +5,221 @@
   "nodes": [
     {
       "complexity": "basic",
-      "docs": "A live camera capture feed.",
+      "docs": "Capture bracketed exposures into one connected upstream graphic list. Each targeted loop index clears its list when capture starts, then receives photos one by one in Exposure Offsets order. Partial results remain if capture fails. Live cameras hold their last image during capture. Captures queue while the camera is busy. Auto Focus chooses focus automatically; turn it off to use the normalized Focus Point; High Bit preserves source HDR in each photo without merging exposures.",
+      "familyName": "Graphic",
+      "inLets": [
+        {
+          "capacity": "multi",
+          "direction": "binding",
+          "level": "external",
+          "name": "Photos",
+          "typeName": "photosIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Auto Focus",
+          "typeName": "autoFocusIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Normalized capture position, from the top-left (0, 0) to the bottom-right (1, 1). Used when Auto Focus is off.",
+          "level": "external",
+          "name": "Focus Point",
+          "typeName": "focusPointIn",
+          "valueType": "raw:core:point",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Preserve source HDR in 16-bit floating-point graphics for every exposure.",
+          "level": "external",
+          "name": "High Bit",
+          "typeName": "isHighBitIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "info": "The exposure offset in stops for each photo in the bracketed capture.",
+          "level": "external",
+          "name": "Exposure Offsets",
+          "typeName": "exposureOffsetsIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Capture",
+          "typeName": "captureIn",
+          "valueType": "raw:action",
+          "way": "in"
+        }
+      ],
+      "isPro": true,
+      "name": "Bracketing Photo Camera",
+      "newInAppVersion": "27.5.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Capturing",
+          "typeName": "isCapturingOut",
+          "valueType": "raw:core:bool",
+          "way": "out"
+        }
+      ],
+      "parentName": "Resource",
+      "platforms": [
+        "iOS"
+      ],
+      "properties": [
+        {
+          "defaultEnumCase": {
+            "name": "First Camera",
+            "typeName": ""
+          },
+          "info": "Choose the camera used to capture bracketed photos.",
+          "isHidden": false,
+          "name": "Device",
+          "type": "stringEnum",
+          "typeName": "device"
+        },
+        {
+          "defaultValue": true,
+          "inLetTypeName": "autoFocusIn",
+          "isHidden": false,
+          "name": "Auto Focus",
+          "type": "variable",
+          "typeName": "autoFocus",
+          "valueType": "raw:core:bool"
+        },
+        {
+          "defaultVariableMode": "spatial",
+          "inLetTypeName": "focusPointIn",
+          "info": "Normalized capture position, from the top-left (0, 0) to the bottom-right (1, 1). Used when Auto Focus is off.",
+          "isHidden": false,
+          "maximumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    },
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "fixed": {
+                        "value": 0
+                      }
+                    },
+                    {
+                      "fixed": {
+                        "value": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "name": "Focus Point",
+          "type": "variable",
+          "typeName": "focusPoint",
+          "valueType": "raw:core:point"
+        },
+        {
+          "defaultValue": false,
+          "inLetTypeName": "isHighBitIn",
+          "info": "Preserve source HDR in 16-bit floating-point graphics for every exposure.",
+          "isHidden": false,
+          "name": "High Bit",
+          "type": "variable",
+          "typeName": "isHighBit",
+          "valueType": "raw:core:bool"
+        },
+        {
+          "defaultValues": [
+            -1,
+            0,
+            1
+          ],
+          "defaultVariableArray": {
+            "constantValues": [
+              -1,
+              0,
+              1
+            ],
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variableArray"
+          },
+          "defaultVariableMode": "constant",
+          "inLetTypeName": "exposureOffsetsIn",
+          "info": "The exposure offset in stops for each photo in the bracketed capture.",
+          "isHidden": false,
+          "name": "Exposure Offsets",
+          "type": "variableArray",
+          "typeName": "exposureOffsets",
+          "valueType": "raw:core:float"
+        },
+        {
+          "isHidden": false,
+          "name": "Capture",
+          "type": "action",
+          "typeName": "capture"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "HDR",
+        "Still Photos",
+        "Exposure Bracketing"
+      ],
+      "typePath": "node:graphic:resource:bracketingPhotoCamera",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/graphic/resource/bracketingPhotoCamera"
+    },
+    {
+      "complexity": "basic",
+      "docs": "A live camera feed of graphics.",
       "familyName": "Graphic",
       "inLets": [],
       "isPro": false,
-      "name": "Camera",
+      "name": "Live Camera",
       "newInAppVersion": "1.0.0",
       "outLets": [
         {
@@ -36,6 +246,10 @@
           "typeName": "authorize"
         },
         {
+          "defaultEnumCase": {
+            "name": "First Camera",
+            "typeName": ""
+          },
           "isHidden": false,
           "name": "Device",
           "type": "stringEnum",
@@ -80,8 +294,7 @@
       ],
       "replacesTypePaths": [],
       "tags": [
-        "Live",
-        "Capture"
+        "Live"
       ],
       "typePath": "node:graphic:resource:camera",
       "isVisible": true,
@@ -366,8 +579,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,
@@ -494,8 +707,8 @@
           "isHidden": false,
           "maximumValue": {
             "constantValue": [
-              500,
-              500
+              960,
+              540
             ],
             "coreType": "point",
             "mode": {
@@ -505,8 +718,8 @@
           },
           "minimumValue": {
             "constantValue": [
-              -500,
-              -500
+              -960,
+              -540
             ],
             "coreType": "point",
             "mode": {
@@ -655,8 +868,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,
@@ -792,8 +1005,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,
@@ -1040,8 +1253,8 @@
         },
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,
@@ -1242,24 +1455,6 @@
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Brush Sample",
-          "typeName": "brushSampleIn",
-          "valueType": "raw:graphic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
-          "name": "Reference",
-          "typeName": "referenceIn",
-          "valueType": "raw:graphic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
           "name": "Resolution",
           "typeName": "resolutionIn",
           "valueType": "raw:core:size",
@@ -1313,6 +1508,15 @@
         {
           "capacity": "mono",
           "direction": "direct",
+          "level": "external",
+          "name": "Brush Sample",
+          "typeName": "brushSampleIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
           "info": "When active, the brush will interpolate between points. (Not supported when in sampling over time in live mode)",
           "level": "external",
           "name": "Interpolate",
@@ -1337,6 +1541,15 @@
           "name": "Background Color",
           "typeName": "backgroundColorIn",
           "valueType": "raw:core:color",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Reference",
+          "typeName": "referenceIn",
+          "valueType": "raw:graphic",
           "way": "in"
         },
         {
@@ -1381,8 +1594,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,
@@ -1790,6 +2003,178 @@
       "typePath": "node:graphic:resource:paint",
       "isVisible": true,
       "sourceRoute": "/docs/nodes/graphic/resource/paint"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Capture a still photo into the connected upstream graphic state. In a loop, capture once for each targeted index. Live cameras hold their last image during capture. Captures queue while the camera is busy; Capturing is true for the index currently being captured. Auto Focus chooses focus automatically; turn it off to use the normalized Focus Point, and High Bit preserves source HDR.",
+      "familyName": "Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Photo",
+          "typeName": "photoIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Auto Focus",
+          "typeName": "autoFocusIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Normalized capture position, from the top-left (0, 0) to the bottom-right (1, 1). Used when Auto Focus is off.",
+          "level": "external",
+          "name": "Focus Point",
+          "typeName": "focusPointIn",
+          "valueType": "raw:core:point",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Preserve source HDR in a 16-bit floating-point graphic.",
+          "level": "external",
+          "name": "High Bit",
+          "typeName": "isHighBitIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Capture",
+          "typeName": "captureIn",
+          "valueType": "raw:action",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Photo Camera",
+      "newInAppVersion": "27.5.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Capturing",
+          "typeName": "isCapturingOut",
+          "valueType": "raw:core:bool",
+          "way": "out"
+        }
+      ],
+      "parentName": "Resource",
+      "platforms": [
+        "iOS",
+        "macOS"
+      ],
+      "properties": [
+        {
+          "defaultEnumCase": {
+            "name": "First Camera",
+            "typeName": ""
+          },
+          "info": "Choose the camera used to capture photos.",
+          "isHidden": false,
+          "name": "Device",
+          "type": "stringEnum",
+          "typeName": "device"
+        },
+        {
+          "defaultValue": true,
+          "inLetTypeName": "autoFocusIn",
+          "isHidden": false,
+          "name": "Auto Focus",
+          "type": "variable",
+          "typeName": "autoFocus",
+          "valueType": "raw:core:bool"
+        },
+        {
+          "defaultVariableMode": "spatial",
+          "inLetTypeName": "focusPointIn",
+          "info": "Normalized capture position, from the top-left (0, 0) to the bottom-right (1, 1). Used when Auto Focus is off.",
+          "isHidden": false,
+          "maximumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    },
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "fixed": {
+                        "value": 0
+                      }
+                    },
+                    {
+                      "fixed": {
+                        "value": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "name": "Focus Point",
+          "type": "variable",
+          "typeName": "focusPoint",
+          "valueType": "raw:core:point"
+        },
+        {
+          "defaultValue": false,
+          "inLetTypeName": "isHighBitIn",
+          "info": "Preserve source HDR in a 16-bit floating-point graphic.",
+          "isHidden": false,
+          "name": "High Bit",
+          "type": "variable",
+          "typeName": "isHighBit",
+          "valueType": "raw:core:bool"
+        },
+        {
+          "isHidden": false,
+          "name": "Capture",
+          "type": "action",
+          "typeName": "capture"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Still Photo"
+      ],
+      "typePath": "node:graphic:resource:photoCamera",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/graphic/resource/photoCamera"
     },
     {
       "complexity": "basic",

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "familyName": "Stereo Graphic",
+  "parentName": "Convert",
+  "nodes": [
+    {
+      "complexity": "basic",
+      "docs": "Read or replace either eye of a stereo graphic through its binding.",
+      "familyName": "Stereo Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphic",
+          "typeName": "stereoGraphicIn",
+          "valueType": "raw:stereoGraphic",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Components",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Left",
+          "typeName": "leftGraphicOut",
+          "valueType": "raw:graphic",
+          "way": "out"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Right",
+          "typeName": "rightGraphicOut",
+          "valueType": "raw:graphic",
+          "way": "out"
+        }
+      ],
+      "parentName": "Convert",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "Left",
+        "Right",
+        "Eye",
+        "Stereo"
+      ],
+      "typePath": "node:stereoGraphic:convert:components",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/stereoGraphic/convert/components"
+    }
+  ]
+}

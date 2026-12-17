@@ -741,20 +741,20 @@
         {
           "capacity": "mono",
           "direction": "direct",
-          "info": "Controls the haptic strength from 0.0 to 1.0 on iOS.",
           "level": "external",
-          "name": "Intensity",
-          "typeName": "intensityIn",
-          "valueType": "raw:core:float",
+          "name": "Trigger",
+          "typeName": "triggerIn",
+          "valueType": "raw:action",
           "way": "in"
         },
         {
           "capacity": "mono",
           "direction": "direct",
+          "info": "Controls the haptic strength from 0.0 to 1.0 on iOS.",
           "level": "external",
-          "name": "Trigger",
-          "typeName": "triggerIn",
-          "valueType": "raw:action",
+          "name": "Intensity",
+          "typeName": "intensityIn",
+          "valueType": "raw:core:float",
           "way": "in"
         }
       ],

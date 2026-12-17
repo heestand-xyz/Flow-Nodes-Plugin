@@ -1,6 +1,6 @@
 # Flow Nodes references
 
-Bundled app documentation version: 27.5.0. Snapshot: 2026-11-16.
+Bundled app documentation version: 27.7.0. Snapshot: 2026-12-17.
 
 Read [wiring](wiring.md), [recipes](recipes.md), and [version notes](version-notes.md) as needed.
 
@@ -18,6 +18,7 @@ Node JSON is grouped by family and parent. In each linked file, select the entry
 - [3D Vector](indexes/vector3D.md) — 3D vector path nodes.
 - [Interface](indexes/interface.md) — UI nodes.
 - [Video](indexes/video.md) — Video nodes.
+- [Stereo Graphic](indexes/stereoGraphic.md) — Nodes for paired left-eye and right-eye graphics.
 - [Lookup](indexes/lookup.md) — Lookup nodes. Color LUTs.
 - [Animation](indexes/animation.md) — Animation nodes.
 - [Data](indexes/data.md) — Data nodes that work with core values.
@@ -44,7 +45,7 @@ Node JSON is grouped by family and parent. In each linked file, select the entry
 - [Playback Time](articles/info-playback-time.md) — Control time, playback and animation.
 - [Shortcuts](articles/info-shortcuts.md) — Run flows from Apple Shortcuts.
 - [Legacy Releases](articles/info-legacy-releases.md) — Explore the archived Flow Nodes 3 and 4 releases.
-- [Local AI Model via MCP](articles/info-local-ai-model-mcp.md) — Connect a local language model to Flow Nodes with MCP.
+- [History of Nodes](articles/info-history-of-nodes.md) — A brief history of node editors.
 - [FAQ](articles/faq.md) — Answers to frequently asked questions.
 - [Home](articles/ui-home.md) — Manage flows, search and create new projects.
 - [Discover](articles/ui-discover.md) — Browse featured flows and explore what others have made.
@@ -57,5 +58,10 @@ Node JSON is grouped by family and parent. In each linked file, select the entry
 - [Performance Statistics](articles/ui-performance-statistics.md) — Inspect the cost of running your flow.
 - [AI Chat](articles/ui-ai-chat.md) — Build and edit flows with the integrated assistant.
 - [Settings](articles/ui-settings.md) — Configure the app and its integrations.
+- [In App Chat](articles/ai-chat.md) — Build and edit your flow with the in-app assistant.
+- [Siri AI](articles/ai-siri.md) — Build and edit your flows by asking Siri.
+- [MCP](articles/ai-mcp.md) — Connect an external AI assistant to your open flow.
+- [Agent Skills](articles/ai-agent-skills.md) — Give your AI assistant Flow Nodes documentation and wiring guidance.
+- [Local AI Model via MCP](articles/info-local-ai-model-mcp.md) — Connect a local language model to Flow Nodes with MCP.
 - [Flow Nodes 4.0](articles/info-flow-nodes-4.md) — Highlights from Flow Nodes 4.0.
 - [Flow Nodes 3.0](articles/info-flow-nodes-3.md) — Highlights from Flow Nodes 3.0.

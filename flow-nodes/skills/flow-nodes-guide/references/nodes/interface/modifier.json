@@ -925,21 +925,21 @@
         },
         {
           "capacity": "mono",
-          "direction": "binding",
-          "level": "external",
-          "name": "Frame",
-          "typeName": "frameIn",
-          "valueType": "raw:core:rect",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
           "direction": "direct",
           "info": "Add a Coordinate Space node downstream to reference its frame.",
           "level": "external",
           "name": "Coordinate Space Name",
           "typeName": "coordinateSpaceNameIn",
           "valueType": "raw:core:string",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Frame",
+          "typeName": "frameIn",
+          "valueType": "raw:core:rect",
           "way": "in"
         }
       ],

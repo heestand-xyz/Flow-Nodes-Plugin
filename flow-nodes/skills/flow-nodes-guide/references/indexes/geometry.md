@@ -23,9 +23,9 @@ Each linked JSON file contains a parent group. Select the entry in `nodes` with 
 - **Resource / Clones** — Free; deprecated; replacement node:spatial:entity:cloneTransform. [JSON](../nodes/geometry/resource.json) · `node:geometry:resource:clones`. Clone a geometry with transforms.
 - **Resource / Construct** — Free. [JSON](../nodes/geometry/resource.json) · `node:geometry:resource:construct`. Construct a Geometry mesh from polygons.
 - **Resource / State** — Free. [JSON](../nodes/geometry/resource.json) · `node:geometry:resource:state`. Store a geometry.
+- **Shape / Box** — Free. [JSON](../nodes/geometry/shape.json) · `node:geometry:shape:cube2`. A box with calculated normals and optional chamfered or rounded corners. With a corner radius of zero, the UVs use a 4×3 cross-layout cube map.
 - **Shape / Cone** — Free. [JSON](../nodes/geometry/shape.json) · `node:geometry:shape:cone`.
 - **Shape / Cube** — Free; deprecated; replacement node:geometry:shape:cube2. [JSON](../nodes/geometry/shape.json) · `node:geometry:shape:cube`.
-- **Shape / Cube** — Free. [JSON](../nodes/geometry/shape.json) · `node:geometry:shape:cube2`. A cube with calculated normals, chamfer or truly round spherical corners. Cube map (cross, 4x3 atlas) UVs are used when corner radius is zero.
 - **Shape / Cylinder** — Free. [JSON](../nodes/geometry/shape.json) · `node:geometry:shape:cylinder`.
 - **Shape / Icosahedron** — Free. [JSON](../nodes/geometry/shape.json) · `node:geometry:shape:icosahedron`. An icosahedron is one of the Platonic solids, meaning all faces are the same size, and it has perfect symmetry.
 - **Shape / Plane** — Free. [JSON](../nodes/geometry/shape.json) · `node:geometry:shape:plane`. A positioned plane with a configurable size and perpendicular axis.

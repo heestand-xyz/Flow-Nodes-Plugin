@@ -9,16 +9,6 @@
       "familyName": "Animation",
       "inLets": [
         {
-          "capacity": "lex",
-          "direction": "binding",
-          "keyType": "raw:core:keyframe",
-          "level": "external",
-          "name": "Keyframes",
-          "typeName": "keyframesIn",
-          "valueType": "generic",
-          "way": "in"
-        },
-        {
           "capacity": "mono",
           "direction": "binding",
           "level": "external",
@@ -34,6 +24,16 @@
           "name": "Duration",
           "typeName": "durationIn",
           "valueType": "raw:core:duration",
+          "way": "in"
+        },
+        {
+          "capacity": "lex",
+          "direction": "binding",
+          "keyType": "raw:core:keyframe",
+          "level": "external",
+          "name": "Keyframes",
+          "typeName": "keyframesIn",
+          "valueType": "generic",
           "way": "in"
         }
       ],

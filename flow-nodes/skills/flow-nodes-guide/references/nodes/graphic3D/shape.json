@@ -1212,7 +1212,9 @@
       "replacesTypePaths": [
         "node:graphic3D:shape:box"
       ],
-      "tags": [],
+      "tags": [
+        "Cube"
+      ],
       "typePath": "node:graphic3D:shape:box2",
       "isVisible": true,
       "sourceRoute": "/docs/nodes/graphic3D/shape/box2"

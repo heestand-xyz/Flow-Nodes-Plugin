@@ -1019,6 +1019,198 @@
       "typePath": "node:spatial:camera:state",
       "isVisible": true,
       "sourceRoute": "/docs/nodes/spatial/camera/state"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Create a stereo camera pair along the center camera’s horizontal axis. Keep the eyes parallel, turn them toward a distance straight ahead, or aim both at a world-space point. Each eye keeps the center camera’s projection and clipping planes.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Center Camera",
+          "typeName": "centerCameraIn",
+          "valueType": "raw:core:camera",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The full distance between the eyes in scene units.",
+          "level": "external",
+          "name": "Eye Separation",
+          "typeName": "eyeSeparationIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Distance along the center camera’s forward axis in scene units.",
+          "level": "external",
+          "name": "Convergence Distance",
+          "typeName": "convergenceDistanceIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "World-space position both eyes look at.",
+          "level": "external",
+          "name": "Target Point",
+          "typeName": "targetPointIn",
+          "valueType": "raw:core:point3D",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Stereo Rig",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Stereo Camera",
+          "typeName": "stereoCameraOut",
+          "valueType": "raw:core:stereoCamera",
+          "way": "out"
+        }
+      ],
+      "parentName": "Camera",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": {
+            "clipping": [
+              0.001,
+              1000
+            ],
+            "frustum": {
+              "curvature": 0,
+              "oneHeight": 1.1547005383792512,
+              "zeroHeight": 0
+            },
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "rotation": {
+              "w": 1,
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          },
+          "inLetTypeName": "centerCameraIn",
+          "isHidden": false,
+          "name": "Center Camera",
+          "type": "variable",
+          "typeName": "centerCamera",
+          "valueType": "raw:core:camera"
+        },
+        {
+          "defaultValue": 0.064,
+          "inLetTypeName": "eyeSeparationIn",
+          "info": "The full distance between the eyes in scene units.",
+          "isHidden": false,
+          "maximumValue": {
+            "constantValue": 0.1,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Eye Separation",
+          "type": "variable",
+          "typeName": "eyeSeparation",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultEnumCase": {
+            "name": "Parallel",
+            "typeName": "parallel"
+          },
+          "enumCases": [
+            {
+              "name": "Parallel",
+              "typeName": "parallel"
+            },
+            {
+              "name": "Converge at Distance",
+              "typeName": "distance"
+            },
+            {
+              "name": "Converge on Point",
+              "typeName": "point"
+            }
+          ],
+          "isHidden": false,
+          "name": "Aim",
+          "type": "typedEnum",
+          "typeName": "aim"
+        },
+        {
+          "defaultValue": 1,
+          "inLetTypeName": "convergenceDistanceIn",
+          "info": "Distance along the center camera’s forward axis in scene units.",
+          "isHidden": true,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Convergence Distance",
+          "type": "variable",
+          "typeName": "convergenceDistance",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "inLetTypeName": "targetPointIn",
+          "info": "World-space position both eyes look at.",
+          "isHidden": true,
+          "name": "Target Point",
+          "type": "variable",
+          "typeName": "targetPoint",
+          "valueType": "raw:core:point3D"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Stereo",
+        "Stereoscopic",
+        "Camera",
+        "IPD",
+        "Baseline",
+        "3D"
+      ],
+      "typePath": "node:spatial:camera:stereoRig",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/camera/stereoRig"
     }
   ]
 }

@@ -21,18 +21,18 @@
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Delay Luma",
-          "typeName": "lumaGraphicIn",
-          "valueType": "raw:graphic",
+          "name": "Delay Time",
+          "typeName": "delayTimeIn",
+          "valueType": "raw:core:duration",
           "way": "in"
         },
         {
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Delay Time",
-          "typeName": "delayTimeIn",
-          "valueType": "raw:core:duration",
+          "name": "Delay Luma",
+          "typeName": "lumaGraphicIn",
+          "valueType": "raw:graphic",
           "way": "in"
         }
       ],

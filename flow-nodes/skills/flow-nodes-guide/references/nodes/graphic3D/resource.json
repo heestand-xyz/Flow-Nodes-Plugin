@@ -5,6 +5,332 @@
   "nodes": [
     {
       "complexity": "basic",
+      "docs": "Sample a distance field within a fixed frame. Fill colors the solid. Ramp maps the surface to midgray for a positive Distance Range. A zero range gives a hard cut at the surface. Raw stores the signed field value in each RGB channel as a 32-bit float. Enable Luminance to Alpha in Ramp or Raw to copy the grayscale value into alpha.",
+      "familyName": "3D Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Resolution",
+          "typeName": "outputResolutionIn",
+          "valueType": "raw:core:size3D",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The region of the distance field to sample.",
+          "level": "external",
+          "name": "Frame",
+          "typeName": "frameIn",
+          "valueType": "raw:core:rect3D",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Foreground Color",
+          "typeName": "foregroundColorIn",
+          "valueType": "raw:core:color",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Background Color",
+          "typeName": "backgroundColorIn",
+          "valueType": "raw:core:color",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Antialiasing",
+          "typeName": "antiAliasIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance mapped to white. Its negative maps to black. At zero range, the interior is black and the surface and exterior are white.",
+          "level": "external",
+          "name": "Distance Range",
+          "typeName": "distanceRangeIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Limit the ramp to black and white. Turn off to keep values below zero and above one.",
+          "level": "external",
+          "name": "Clamp",
+          "typeName": "clampIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Reverse the grayscale ramp or negate the signed distance in Raw mode.",
+          "level": "external",
+          "name": "Invert",
+          "typeName": "invertIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Copy the final grayscale value into alpha, including values below zero and above one.",
+          "level": "external",
+          "name": "Luminance to Alpha",
+          "typeName": "luminanceToAlphaIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Convert from Distance Field",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "3D Graphic",
+          "typeName": "graphic3DOut",
+          "valueType": "raw:graphic3D",
+          "way": "out"
+        }
+      ],
+      "parentName": "Resource",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": {
+            "depth": 100,
+            "height": 100,
+            "width": 100
+          },
+          "inLetTypeName": "outputResolutionIn",
+          "isHidden": false,
+          "maximumValue": {
+            "constantValue": {
+              "depth": 256,
+              "height": 256,
+              "width": 256
+            },
+            "coreType": "size3D",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "constantValue": {
+              "depth": 1,
+              "height": 1,
+              "width": 1
+            },
+            "coreType": "size3D",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Resolution",
+          "type": "variable",
+          "typeName": "outputResolution",
+          "valueType": "raw:core:size3D"
+        },
+        {
+          "defaultEnumCase": {
+            "name": "8 Bit",
+            "typeName": "bit8"
+          },
+          "enumCases": [
+            {
+              "name": "8 Bit",
+              "typeName": "bit8"
+            },
+            {
+              "name": "16 Bit",
+              "typeName": "bit16"
+            },
+            {
+              "name": "32 Bit",
+              "typeName": "bit32"
+            }
+          ],
+          "info": "Unclamped Ramp uses at least 16-bit float. Raw always uses 32-bit float.",
+          "isHidden": false,
+          "name": "Bits",
+          "type": "typedEnum",
+          "typeName": "bits"
+        },
+        {
+          "defaultEnumCase": {
+            "name": "Fill",
+            "typeName": "fill"
+          },
+          "enumCases": [
+            {
+              "name": "Fill",
+              "typeName": "fill"
+            },
+            {
+              "name": "Ramp",
+              "typeName": "ramp"
+            },
+            {
+              "name": "Raw",
+              "typeName": "raw"
+            }
+          ],
+          "isHidden": false,
+          "name": "Mode",
+          "type": "typedEnum",
+          "typeName": "mode"
+        },
+        {
+          "defaultValue": {
+            "origin": {
+              "x": -0.5,
+              "y": -0.5,
+              "z": -0.5
+            },
+            "size": {
+              "depth": 1,
+              "height": 1,
+              "width": 1
+            }
+          },
+          "inLetTypeName": "frameIn",
+          "info": "The region of the distance field to sample.",
+          "isHidden": false,
+          "name": "Frame",
+          "type": "variable",
+          "typeName": "frame",
+          "valueType": "raw:core:rect3D"
+        },
+        {
+          "defaultValue": {
+            "blue": 1,
+            "green": 1,
+            "opacity": 1,
+            "red": 1
+          },
+          "inLetTypeName": "foregroundColorIn",
+          "isHidden": false,
+          "name": "Foreground Color",
+          "type": "variable",
+          "typeName": "foregroundColor",
+          "valueType": "raw:core:color"
+        },
+        {
+          "defaultValue": {
+            "blue": 0,
+            "green": 0,
+            "opacity": 0,
+            "red": 0
+          },
+          "inLetTypeName": "backgroundColorIn",
+          "isHidden": false,
+          "name": "Background Color",
+          "type": "variable",
+          "typeName": "backgroundColor",
+          "valueType": "raw:core:color"
+        },
+        {
+          "defaultValue": true,
+          "inLetTypeName": "antiAliasIn",
+          "isHidden": false,
+          "name": "Antialiasing",
+          "type": "variable",
+          "typeName": "antiAlias",
+          "valueType": "raw:core:bool"
+        },
+        {
+          "defaultValue": 0.25,
+          "inLetTypeName": "distanceRangeIn",
+          "info": "The distance mapped to white. Its negative maps to black. At zero range, the interior is black and the surface and exterior are white.",
+          "isHidden": true,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Distance Range",
+          "type": "variable",
+          "typeName": "distanceRange",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": true,
+          "inLetTypeName": "clampIn",
+          "info": "Limit the ramp to black and white. Turn off to keep values below zero and above one.",
+          "isHidden": true,
+          "name": "Clamp",
+          "type": "variable",
+          "typeName": "clamp",
+          "valueType": "raw:core:bool"
+        },
+        {
+          "defaultValue": false,
+          "inLetTypeName": "invertIn",
+          "info": "Reverse the grayscale ramp or negate the signed distance in Raw mode.",
+          "isHidden": true,
+          "name": "Invert",
+          "type": "variable",
+          "typeName": "invert",
+          "valueType": "raw:core:bool"
+        },
+        {
+          "defaultValue": false,
+          "inLetTypeName": "luminanceToAlphaIn",
+          "info": "Copy the final grayscale value into alpha, including values below zero and above one.",
+          "isHidden": true,
+          "name": "Luminance to Alpha",
+          "type": "variable",
+          "typeName": "luminanceToAlpha",
+          "valueType": "raw:core:bool"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Voxelize",
+        "Volume",
+        "Distance"
+      ],
+      "typePath": "node:graphic3D:resource:convertFromDistanceField",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/graphic3D/resource/convertFromDistanceField"
+    },
+    {
+      "complexity": "basic",
       "docs": "Convert a Graphic into a 3D Graphic with a width, height, or depth of one voxel along the selected axis. Binding edits to the single slice update the source Graphic.",
       "familyName": "3D Graphic",
       "inLets": [

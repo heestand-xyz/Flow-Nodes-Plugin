@@ -41,8 +41,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "isHidden": false,
           "maximumValue": {
@@ -211,8 +211,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "outputResolutionIn",
           "isHidden": false,
@@ -245,8 +245,8 @@
         },
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "isHidden": true,
           "maximumValue": {
@@ -468,8 +468,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "isHidden": false,
           "maximumValue": {
@@ -738,6 +738,15 @@
       "familyName": "Graphic",
       "inLets": [
         {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Resolution",
+          "typeName": "outputResolutionIn",
+          "valueType": "raw:core:size",
+          "way": "in"
+        },
+        {
           "capacity": "lex",
           "direction": "direct",
           "keyType": "raw:core:float",
@@ -745,15 +754,6 @@
           "name": "Color Stops",
           "typeName": "colorStopsIn",
           "valueType": "raw:core:color",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
-          "name": "Resolution",
-          "typeName": "outputResolutionIn",
-          "valueType": "raw:core:size",
           "way": "in"
         },
         {
@@ -826,8 +826,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "outputResolutionIn",
           "isHidden": false,
@@ -860,8 +860,8 @@
         },
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "isHidden": true,
           "maximumValue": {
@@ -1261,8 +1261,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "isHidden": false,
           "maximumValue": {
@@ -1711,8 +1711,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "outputResolutionIn",
           "isHidden": false,
@@ -1745,8 +1745,8 @@
         },
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "isHidden": true,
           "maximumValue": {

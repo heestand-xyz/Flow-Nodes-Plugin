@@ -944,6 +944,331 @@
     },
     {
       "complexity": "advanced",
+      "docs": "Binary calibration pattern projection mapping engine. Generates UV maps and blend masks.",
+      "familyName": "Container",
+      "inLets": [
+        {
+          "capacity": "multi",
+          "direction": "binding",
+          "info": "Saves one UV map per projector for Remap. Red and green store camera coordinates. Transparent pixels have no mapping.",
+          "level": "external",
+          "name": "UV Maps",
+          "typeName": "uvMapsIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "multi",
+          "direction": "binding",
+          "info": "Saves one blend mask per projector after processing.",
+          "level": "external",
+          "name": "Blend Masks",
+          "typeName": "masksIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Camera capture of the patterns on the surface.",
+          "level": "internal",
+          "name": "Capture",
+          "typeName": "captureIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Number of projectors to calibrate. Use at least 2 when “Blend Masks” is connected.",
+          "level": "external",
+          "name": "Projector Count",
+          "typeName": "countIn",
+          "valueType": "raw:core:int",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Resolution of each UV map and blend mask.",
+          "level": "external",
+          "name": "Resolution",
+          "typeName": "resolutionIn",
+          "valueType": "raw:core:size",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The time between each pattern.",
+          "level": "external",
+          "name": "Delay",
+          "typeName": "delayIn",
+          "valueType": "raw:core:duration",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The threshold at which the captured light will be cut. Set this to camera grey. Lower if captured light is dark.",
+          "level": "external",
+          "name": "Threshold",
+          "typeName": "thresholdIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Run",
+          "typeName": "runIn",
+          "valueType": "raw:action",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Cancel",
+          "typeName": "cancelIn",
+          "valueType": "raw:action",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Bend the light of the mask.",
+          "level": "external",
+          "name": "Gamma",
+          "typeName": "gammaIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The color used to reset blend masks.",
+          "level": "external",
+          "name": "Reset Color",
+          "typeName": "clearColorIn",
+          "valueType": "raw:core:color",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Reset",
+          "typeName": "clearIn",
+          "valueType": "raw:action",
+          "way": "in"
+        }
+      ],
+      "isPro": true,
+      "name": "Projection",
+      "newInAppVersion": "27.7.0",
+      "outLets": [
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "info": "Projection patterns on surface.",
+          "level": "internal",
+          "name": "Patterns",
+          "typeName": "patternsOut",
+          "valueType": "raw:graphic",
+          "way": "out"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "On from preparation through grid processing and saving the results.",
+          "level": "internal",
+          "name": "Running",
+          "typeName": "runningOut",
+          "valueType": "raw:core:bool",
+          "way": "out"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "On while patterns are displayed and captured. Turns off before grid processing.",
+          "level": "internal",
+          "name": "Capturing",
+          "typeName": "capturingOut",
+          "valueType": "raw:core:bool",
+          "way": "out"
+        }
+      ],
+      "parentName": "Map",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": 2,
+          "inLetTypeName": "countIn",
+          "info": "Number of projectors to calibrate. Use at least 2 when “Blend Masks” is connected.",
+          "isHidden": false,
+          "maximumValue": {
+            "constantValue": 4,
+            "coreType": "int",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "constantValue": 1,
+            "coreType": "int",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Projector Count",
+          "type": "variable",
+          "typeName": "count",
+          "valueType": "raw:core:int"
+        },
+        {
+          "defaultValue": [
+            1920,
+            1080
+          ],
+          "inLetTypeName": "resolutionIn",
+          "info": "Resolution of each UV map and blend mask.",
+          "isHidden": false,
+          "name": "Resolution",
+          "type": "variable",
+          "typeName": "resolution",
+          "valueType": "raw:core:size"
+        },
+        {
+          "defaultEnumCase": {
+            "name": "Medium",
+            "typeName": "medium"
+          },
+          "enumCases": [
+            {
+              "name": "Draft",
+              "typeName": "draft"
+            },
+            {
+              "name": "Low",
+              "typeName": "low"
+            },
+            {
+              "name": "Medium",
+              "typeName": "medium"
+            },
+            {
+              "name": "High",
+              "typeName": "high"
+            },
+            {
+              "name": "Ultra",
+              "typeName": "ultra"
+            }
+          ],
+          "info": "Controls the detail of the projected patterns. Higher quality requires a sharper camera image and more processing time.",
+          "isHidden": false,
+          "name": "Quality",
+          "type": "typedEnum",
+          "typeName": "quality"
+        },
+        {
+          "defaultValue": 0.5,
+          "inLetTypeName": "delayIn",
+          "info": "The time between each pattern.",
+          "isHidden": false,
+          "name": "Delay",
+          "type": "variable",
+          "typeName": "delay",
+          "valueType": "raw:core:duration"
+        },
+        {
+          "defaultValue": 0.5,
+          "inLetTypeName": "thresholdIn",
+          "info": "The threshold at which the captured light will be cut. Set this to camera grey. Lower if captured light is dark.",
+          "isHidden": false,
+          "name": "Threshold",
+          "type": "variable",
+          "typeName": "threshold",
+          "valueType": "raw:core:float"
+        },
+        {
+          "info": "Runs the generation sequence.",
+          "isHidden": false,
+          "name": "Run",
+          "type": "action",
+          "typeName": "run"
+        },
+        {
+          "info": "Stops the current projection run and turns off its patterns.",
+          "isHidden": true,
+          "name": "Cancel",
+          "type": "action",
+          "typeName": "cancel"
+        },
+        {
+          "isHidden": true,
+          "name": "Run State",
+          "type": "label",
+          "typeName": "runState"
+        },
+        {
+          "defaultValue": 1,
+          "inLetTypeName": "gammaIn",
+          "info": "Bend the light of the mask.",
+          "isHidden": true,
+          "name": "Gamma",
+          "type": "variable",
+          "typeName": "gamma",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": {
+            "blue": 1,
+            "green": 1,
+            "opacity": 1,
+            "red": 1
+          },
+          "inLetTypeName": "clearColorIn",
+          "info": "The color used to reset blend masks.",
+          "isHidden": false,
+          "name": "Reset Color",
+          "type": "variable",
+          "typeName": "clearColor",
+          "valueType": "raw:core:color"
+        },
+        {
+          "info": "Stops calibration, restores identity UV maps and fills blend masks with the reset color.",
+          "isHidden": false,
+          "name": "Reset",
+          "type": "action",
+          "typeName": "clear"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Binary",
+        "Pattern",
+        "Projection",
+        "Mapping",
+        "Masking",
+        "UVs",
+        "Remap",
+        "Calibration"
+      ],
+      "typePath": "node:container:map:projection",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/container/map/projection"
+    },
+    {
+      "complexity": "advanced",
       "docs": "Reduce a list inlet down to one value outlet. Combine the two values in the reduce loop. Note that the initial value is used as the previous result in the first run of the loop.",
       "familyName": "Container",
       "inLets": [
@@ -1203,6 +1528,72 @@
     },
     {
       "complexity": "advanced",
+      "docs": "Apply the same Graphic edit to both eyes of a Stereo Graphic in parallel. Connect the internal Graphic outlet through the edit to the internal Graphic inlet. Use a binding edit to write changes back to the source.",
+      "familyName": "Container",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphic",
+          "typeName": "stereoGraphicIn",
+          "valueType": "raw:stereoGraphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "internal",
+          "name": "Graphic",
+          "typeName": "graphicIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Stereo Edit",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "internal",
+          "name": "Graphic",
+          "typeName": "graphicOut",
+          "valueType": "raw:graphic",
+          "way": "out"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Stereo Graphic",
+          "typeName": "stereoGraphicOut",
+          "valueType": "raw:stereoGraphic",
+          "way": "out"
+        }
+      ],
+      "parentName": "Map",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "Left",
+        "Right",
+        "Eye",
+        "Stereoscopic",
+        "Graphic"
+      ],
+      "typePath": "node:container:map:stereoEdit",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/container/map/stereoEdit"
+    },
+    {
+      "complexity": "advanced",
       "docs": "Build a tool that can be used in chat intelligence node.",
       "familyName": "Container",
       "inLets": [
@@ -1356,6 +1747,16 @@
         {
           "capacity": "mono",
           "direction": "direct",
+          "info": "The number of generations to create branches. Keep in mind that a high value, above 5, may cause performance issues.",
+          "level": "external",
+          "name": "Generations",
+          "typeName": "generationCountIn",
+          "valueType": "raw:core:int",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
           "level": "external",
           "name": "Seed",
           "typeName": "seedIn",
@@ -1369,16 +1770,6 @@
           "name": "Branches",
           "typeName": "branchesIn",
           "valueType": "generic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "info": "The number of generations to create branches. Keep in mind that a high value, above 5, may cause performance issues.",
-          "level": "external",
-          "name": "Generations",
-          "typeName": "generationCountIn",
-          "valueType": "raw:core:int",
           "way": "in"
         }
       ],
@@ -1605,7 +1996,7 @@
       "links": [
         {
           "title": "Docs",
-          "url": "https://flownodes.notion.site/20a9a07f8bd9809394aae6ece4cf2500"
+          "url": "https://flownodes.app/docs/guides/video"
         }
       ],
       "name": "Video Edit",
@@ -1717,15 +2108,6 @@
         {
           "capacity": "mono",
           "direction": "direct",
-          "level": "internal",
-          "name": "Source",
-          "typeName": "sourceIn",
-          "valueType": "raw:graphic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
           "info": "The time duration of the video.",
           "level": "external",
           "name": "Duration",
@@ -1759,6 +2141,15 @@
           "name": "Cancel",
           "typeName": "cancelIn",
           "valueType": "raw:action",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "internal",
+          "name": "Source",
+          "typeName": "sourceIn",
+          "valueType": "raw:graphic",
           "way": "in"
         }
       ],

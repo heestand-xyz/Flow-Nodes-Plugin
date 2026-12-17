@@ -2,7 +2,7 @@
 
 Source route: `/docs/info/playback-time`. Media is not bundled; public route availability must be verified.
 
-Some nodes are time based, like the [Clock](../nodes/general/time.json) (`node:general:time:clock`) node, [Delay](../nodes/general/time.json) (`node:general:time:delay`) node, [Stopwatch](../nodes/general/time.json) (`node:general:time:stopwatch2`) node and even the [Camera](../nodes/graphic/resource.json) (`node:graphic:resource:camera`) node. When these nodes are added to a flow, a playback button will appear. This allows you to pause and play all the nodes with a time component.
+Some nodes are time based, like the [Clock](../nodes/general/time.json) (`node:general:time:clock`) node, [Delay](../nodes/general/time.json) (`node:general:time:delay`) node, [Stopwatch](../nodes/general/time.json) (`node:general:time:stopwatch2`) node and even the [Live Camera](../nodes/graphic/resource.json) (`node:graphic:resource:camera`) node. When these nodes are added to a flow, a playback button will appear. This allows you to pause and play all the nodes with a time component.
 
 ![Playing](https://flownodes.app/docs/media/info-playback-time/media-01.png)
 

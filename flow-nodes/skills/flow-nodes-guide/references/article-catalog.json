@@ -135,11 +135,11 @@
       "reference": "articles/info-legacy-releases.md"
     },
     {
-      "id": "info-local-ai-model-mcp",
-      "title": "Local AI Model via MCP",
-      "summary": "Connect a local language model to Flow Nodes with MCP.",
-      "sourceRoute": "/docs/info/local-ai-model-mcp",
-      "reference": "articles/info-local-ai-model-mcp.md"
+      "id": "info-history-of-nodes",
+      "title": "History of Nodes",
+      "summary": "A brief history of node editors.",
+      "sourceRoute": "/docs/info/history-of-nodes",
+      "reference": "articles/info-history-of-nodes.md"
     },
     {
       "id": "faq",
@@ -224,6 +224,41 @@
       "summary": "Configure the app and its integrations.",
       "sourceRoute": "/docs/ui/settings",
       "reference": "articles/ui-settings.md"
+    },
+    {
+      "id": "ai-chat",
+      "title": "In App Chat",
+      "summary": "Build and edit your flow with the in-app assistant.",
+      "sourceRoute": "/docs/ai/chat",
+      "reference": "articles/ai-chat.md"
+    },
+    {
+      "id": "ai-siri",
+      "title": "Siri AI",
+      "summary": "Build and edit your flows by asking Siri.",
+      "sourceRoute": "/docs/ai/siri",
+      "reference": "articles/ai-siri.md"
+    },
+    {
+      "id": "ai-mcp",
+      "title": "MCP",
+      "summary": "Connect an external AI assistant to your open flow.",
+      "sourceRoute": "/docs/ai/mcp",
+      "reference": "articles/ai-mcp.md"
+    },
+    {
+      "id": "ai-agent-skills",
+      "title": "Agent Skills",
+      "summary": "Give your AI assistant Flow Nodes documentation and wiring guidance.",
+      "sourceRoute": "/docs/ai/agent-skills",
+      "reference": "articles/ai-agent-skills.md"
+    },
+    {
+      "id": "info-local-ai-model-mcp",
+      "title": "Local AI Model via MCP",
+      "summary": "Connect a local language model to Flow Nodes with MCP.",
+      "sourceRoute": "/docs/ai/local-ai-model-mcp",
+      "reference": "articles/info-local-ai-model-mcp.md"
     },
     {
       "id": "info-flow-nodes-4",

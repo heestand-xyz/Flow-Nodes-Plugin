@@ -1,0 +1,1421 @@
+{
+  "schemaVersion": 1,
+  "familyName": "3D Spatial",
+  "parentName": "Distance Field",
+  "nodes": [
+    {
+      "complexity": "basic",
+      "docs": "Creates a box distance field centered at the local origin.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The full width, height, and depth of the box.",
+          "level": "external",
+          "name": "Size",
+          "typeName": "sizeIn",
+          "valueType": "raw:core:size3D",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Box",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": {
+            "depth": 1,
+            "height": 1,
+            "width": 1
+          },
+          "inLetTypeName": "sizeIn",
+          "info": "The full width, height, and depth of the box.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": {
+              "depth": 0,
+              "height": 0,
+              "width": 0
+            },
+            "coreType": "size3D",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Size",
+          "type": "variable",
+          "typeName": "size",
+          "valueType": "raw:core:size3D"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Shape",
+        "SDF",
+        "Cube",
+        "Cuboid"
+      ],
+      "typePath": "node:spatial:distanceField:box",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/box"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Creates a capsule along the selected axis. Length measures the straight section between the cap centers. A length of zero creates a sphere.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance between the centers of the rounded ends.",
+          "level": "external",
+          "name": "Length",
+          "typeName": "lengthIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The radius of the tube and both rounded ends.",
+          "level": "external",
+          "name": "Radius",
+          "typeName": "radiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Capsule",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultEnumCase": {
+            "name": "Y",
+            "typeName": "y"
+          },
+          "enumCases": [
+            {
+              "name": "X",
+              "typeName": "x"
+            },
+            {
+              "name": "Y",
+              "typeName": "y"
+            },
+            {
+              "name": "Z",
+              "typeName": "z"
+            }
+          ],
+          "info": "The longitudinal axis of the capsule.",
+          "isHidden": false,
+          "name": "Axis",
+          "type": "typedEnum",
+          "typeName": "axis"
+        },
+        {
+          "defaultValue": 1,
+          "inLetTypeName": "lengthIn",
+          "info": "The distance between the centers of the rounded ends.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Length",
+          "type": "variable",
+          "typeName": "length",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": 0.25,
+          "inLetTypeName": "radiusIn",
+          "info": "The radius of the tube and both rounded ends.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Radius",
+          "type": "variable",
+          "typeName": "radius",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Shape",
+        "SDF",
+        "Caps",
+        "Pill",
+        "Tube"
+      ],
+      "typePath": "node:spatial:distanceField:capsule",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/capsule"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Creates a capped cone along the selected axis. Set both radii for a truncated cone, or set Top Radius to zero for a point.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The radius at the negative end of the axis.",
+          "level": "external",
+          "name": "Bottom Radius",
+          "typeName": "bottomRadiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The radius at the positive end. Use zero for a pointed cone.",
+          "level": "external",
+          "name": "Top Radius",
+          "typeName": "topRadiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance between the two ends.",
+          "level": "external",
+          "name": "Height",
+          "typeName": "heightIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Cone",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultEnumCase": {
+            "name": "Y",
+            "typeName": "y"
+          },
+          "enumCases": [
+            {
+              "name": "X",
+              "typeName": "x"
+            },
+            {
+              "name": "Y",
+              "typeName": "y"
+            },
+            {
+              "name": "Z",
+              "typeName": "z"
+            }
+          ],
+          "info": "The longitudinal axis of the cone.",
+          "isHidden": false,
+          "name": "Axis",
+          "type": "typedEnum",
+          "typeName": "axis"
+        },
+        {
+          "defaultValue": 0.5,
+          "inLetTypeName": "bottomRadiusIn",
+          "info": "The radius at the negative end of the axis.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Bottom Radius",
+          "type": "variable",
+          "typeName": "bottomRadius",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": 0,
+          "inLetTypeName": "topRadiusIn",
+          "info": "The radius at the positive end. Use zero for a pointed cone.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Top Radius",
+          "type": "variable",
+          "typeName": "topRadius",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": 1,
+          "inLetTypeName": "heightIn",
+          "info": "The distance between the two ends.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Height",
+          "type": "variable",
+          "typeName": "height",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Shape",
+        "SDF",
+        "Frustum",
+        "Taper"
+      ],
+      "typePath": "node:spatial:distanceField:cone",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/cone"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Creates a centered cylinder with flat ends along the selected axis.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The radius of the circular ends.",
+          "level": "external",
+          "name": "Radius",
+          "typeName": "radiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance between the flat ends.",
+          "level": "external",
+          "name": "Height",
+          "typeName": "heightIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Cylinder",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultEnumCase": {
+            "name": "Y",
+            "typeName": "y"
+          },
+          "enumCases": [
+            {
+              "name": "X",
+              "typeName": "x"
+            },
+            {
+              "name": "Y",
+              "typeName": "y"
+            },
+            {
+              "name": "Z",
+              "typeName": "z"
+            }
+          ],
+          "info": "The longitudinal axis of the cylinder.",
+          "isHidden": false,
+          "name": "Axis",
+          "type": "typedEnum",
+          "typeName": "axis"
+        },
+        {
+          "defaultValue": 0.5,
+          "inLetTypeName": "radiusIn",
+          "info": "The radius of the circular ends.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Radius",
+          "type": "variable",
+          "typeName": "radius",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": 1,
+          "inLetTypeName": "heightIn",
+          "info": "The distance between the flat ends.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Height",
+          "type": "variable",
+          "typeName": "height",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Shape",
+        "SDF",
+        "Tube",
+        "Bore"
+      ],
+      "typePath": "node:spatial:distanceField:cylinder",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/cylinder"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Keeps only the volume shared by all connected distance fields.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Fields",
+          "typeName": "distanceFieldsIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Intersect",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Intersection",
+        "Overlap"
+      ],
+      "typePath": "node:spatial:distanceField:intersect",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/intersect"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Offset the surface of a distance field. A positive distance grows the surface and rounds outer corners. A negative distance shrinks the surface.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Positive distances grow the surface. Negative distances shrink it.",
+          "level": "external",
+          "name": "Distance",
+          "typeName": "distanceIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Offset",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": 0,
+          "inLetTypeName": "distanceIn",
+          "info": "Positive distances grow the surface. Negative distances shrink it.",
+          "isHidden": false,
+          "maximumValue": {
+            "constantValue": 1,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "constantValue": -1,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Distance",
+          "type": "variable",
+          "typeName": "distance",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Grow",
+        "Shrink",
+        "Expand",
+        "Extrude",
+        "Contract",
+        "Smooth"
+      ],
+      "typePath": "node:spatial:distanceField:offset",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/offset"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Creates a centered rectangular pyramid pointing along positive Y. Equal base width and depth give it a square base.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The width of the base along X.",
+          "level": "external",
+          "name": "Base Width",
+          "typeName": "baseWidthIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The depth of the base along Z.",
+          "level": "external",
+          "name": "Base Depth",
+          "typeName": "baseDepthIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance from the base to the tip along Y.",
+          "level": "external",
+          "name": "Height",
+          "typeName": "heightIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Pyramid",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": 1,
+          "inLetTypeName": "baseWidthIn",
+          "info": "The width of the base along X.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Base Width",
+          "type": "variable",
+          "typeName": "baseWidth",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": 1,
+          "inLetTypeName": "baseDepthIn",
+          "info": "The depth of the base along Z.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Base Depth",
+          "type": "variable",
+          "typeName": "baseDepth",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": 1,
+          "inLetTypeName": "heightIn",
+          "info": "The distance from the base to the tip along Y.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Height",
+          "type": "variable",
+          "typeName": "height",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Shape",
+        "SDF",
+        "Square Base",
+        "Apex"
+      ],
+      "typePath": "node:spatial:distanceField:pyramid",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/pyramid"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Creates a shell centered on the distance field’s surface. Half the thickness extends inward and half extends outward. A thickness of zero gives an empty field.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The total wall thickness, split equally inside and outside the original surface.",
+          "level": "external",
+          "name": "Thickness",
+          "typeName": "thicknessIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Shell",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": 0.1,
+          "inLetTypeName": "thicknessIn",
+          "info": "The total wall thickness, split equally inside and outside the original surface.",
+          "isHidden": false,
+          "maximumValue": {
+            "constantValue": 1,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Thickness",
+          "type": "variable",
+          "typeName": "thickness",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Hollow",
+        "Wall",
+        "Thickness",
+        "Surface"
+      ],
+      "typePath": "node:spatial:distanceField:shell",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/shell"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Keeps the volume shared by all connected distance fields and rounds the seams inward. Blends in connection order. A blend radius of zero gives a sharp intersection.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Fields",
+          "typeName": "distanceFieldsIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance over which intersecting surfaces round inward.",
+          "level": "external",
+          "name": "Blend Radius",
+          "typeName": "blendRadiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Smooth Intersect",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": 0.1,
+          "inLetTypeName": "blendRadiusIn",
+          "info": "The distance over which intersecting surfaces round inward.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Blend Radius",
+          "type": "variable",
+          "typeName": "blendRadius",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Intersection",
+        "Overlap"
+      ],
+      "typePath": "node:spatial:distanceField:smoothIntersect",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/smoothIntersect"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Cuts a rounded rim where the base meets the combined cutters. Set Blend Radius to zero for a sharp cut.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Base",
+          "typeName": "baseIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        },
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "level": "external",
+          "name": "Cutters",
+          "typeName": "cuttersIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance over which the cut blends into the base.",
+          "level": "external",
+          "name": "Blend Radius",
+          "typeName": "blendRadiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Smooth Subtract",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": 0.1,
+          "inLetTypeName": "blendRadiusIn",
+          "info": "The distance over which the cut blends into the base.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Blend Radius",
+          "type": "variable",
+          "typeName": "blendRadius",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Difference",
+        "Cut",
+        "Carve"
+      ],
+      "typePath": "node:spatial:distanceField:smoothSubtract",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/smoothSubtract"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Blends distance fields in connection order. A blend radius of zero gives a sharp union.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Fields",
+          "typeName": "distanceFieldsIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance over which neighboring surfaces blend.",
+          "level": "external",
+          "name": "Blend Radius",
+          "typeName": "blendRadiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Smooth Union",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": 0.1,
+          "inLetTypeName": "blendRadiusIn",
+          "info": "The distance over which neighboring surfaces blend.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Blend Radius",
+          "type": "variable",
+          "typeName": "blendRadius",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Combine",
+        "Merge"
+      ],
+      "typePath": "node:spatial:distanceField:smoothUnion",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/smoothUnion"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Creates a spherical distance field centered at the local origin.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The radius of the sphere.",
+          "level": "external",
+          "name": "Radius",
+          "typeName": "radiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Sphere",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": 0.5,
+          "inLetTypeName": "radiusIn",
+          "info": "The radius of the sphere.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Radius",
+          "type": "variable",
+          "typeName": "radius",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Shape",
+        "SDF",
+        "Ball",
+        "Radius"
+      ],
+      "typePath": "node:spatial:distanceField:sphere",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/sphere"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Cuts all connected cutters out of the base distance field, leaving a sharp rim.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Base",
+          "typeName": "baseIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        },
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "level": "external",
+          "name": "Cutters",
+          "typeName": "cuttersIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Subtract",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Difference",
+        "Cut",
+        "Carve"
+      ],
+      "typePath": "node:spatial:distanceField:subtract",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/subtract"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Creates a torus centered at the local origin. Axis sets the direction through the hole.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The distance from the origin to the centerline of the tube.",
+          "level": "external",
+          "name": "Radius",
+          "typeName": "radiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "The radius of the tube around its centerline.",
+          "level": "external",
+          "name": "Revolving Radius",
+          "typeName": "revolvingRadiusIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Torus",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultEnumCase": {
+            "name": "Z",
+            "typeName": "z"
+          },
+          "enumCases": [
+            {
+              "name": "X",
+              "typeName": "x"
+            },
+            {
+              "name": "Y",
+              "typeName": "y"
+            },
+            {
+              "name": "Z",
+              "typeName": "z"
+            }
+          ],
+          "info": "The axis through the center of the ring.",
+          "isHidden": false,
+          "name": "Axis",
+          "type": "typedEnum",
+          "typeName": "axis"
+        },
+        {
+          "defaultValue": 0.5,
+          "inLetTypeName": "radiusIn",
+          "info": "The distance from the origin to the centerline of the tube.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Radius",
+          "type": "variable",
+          "typeName": "radius",
+          "valueType": "raw:core:float"
+        },
+        {
+          "defaultValue": 0.25,
+          "inLetTypeName": "revolvingRadiusIn",
+          "info": "The radius of the tube around its centerline.",
+          "isHidden": false,
+          "minimumValue": {
+            "constantValue": 0,
+            "coreType": "float",
+            "mode": {
+              "constant": {}
+            },
+            "type": "variable"
+          },
+          "name": "Revolving Radius",
+          "type": "variable",
+          "typeName": "revolvingRadius",
+          "valueType": "raw:core:float"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Shape",
+        "SDF",
+        "Ring",
+        "Donut",
+        "Tube"
+      ],
+      "typePath": "node:spatial:distanceField:torus",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/torus"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Move, rotate, or scale a distance field in local space. Use a nonzero scale on each axis.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Transform",
+          "typeName": "transformIn",
+          "valueType": "raw:core:transform3D",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Transform",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "w": 1,
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "depth": 1,
+              "height": 1,
+              "width": 1
+            }
+          },
+          "inLetTypeName": "transformIn",
+          "isHidden": false,
+          "name": "Transform",
+          "type": "variable",
+          "typeName": "transform",
+          "valueType": "raw:core:transform3D"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Move",
+        "Translate",
+        "Rotate",
+        "Scale"
+      ],
+      "typePath": "node:spatial:distanceField:transform",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/transform"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Combines distance fields into one surface with sharp joins.",
+      "familyName": "3D Spatial",
+      "inLets": [
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Fields",
+          "typeName": "distanceFieldsIn",
+          "valueType": "raw:distanceField",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Union",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Distance Field",
+          "typeName": "distanceFieldOut",
+          "valueType": "raw:distanceField",
+          "way": "out"
+        }
+      ],
+      "parentName": "Distance Field",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "SDF",
+        "Combine",
+        "Merge"
+      ],
+      "typePath": "node:spatial:distanceField:union",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/spatial/distanceField/union"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Local AI Model via MCP
 
-Source route: `/docs/info/local-ai-model-mcp`. Media is not bundled; public route availability must be verified.
+Source route: `/docs/ai/local-ai-model-mcp`. Media is not bundled; public route availability must be verified.
 
 Flow Nodes includes an MCP (Model Context Protocol) server that can be used with local AI models.
 

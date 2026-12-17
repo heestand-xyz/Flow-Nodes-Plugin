@@ -69,14 +69,14 @@ Each linked JSON file contains a parent group. Select the entry in `nodes` with 
 - **Color / List Relay** — Free. [JSON](../nodes/data/color.json) · `node:data:color:listRelay`. Relay a list of Colors. This node has no effect. Tho useful to define a type when wiring to generics.
 - **Color / List State** — Free. [JSON](../nodes/data/color.json) · `node:data:color:listState`. Store a list of Colors.
 - **Color / Opacity** — Free. [JSON](../nodes/data/color.json) · `node:data:color:opacity`. Adjust the levels of a Color.
-- **Color / Pixel** — Pro; deprecated; replacement node:data:color:pixel2. [JSON](../nodes/data/color.json) · `node:data:color:pixel`. Get a pixel Color at a specific position from a Graphic.
+- **Color / Pixel** — Free; deprecated; replacement node:data:color:pixel2. [JSON](../nodes/data/color.json) · `node:data:color:pixel`. Get a pixel Color at a specific position from a Graphic.
 - **Color / Pixel** — Free. [JSON](../nodes/data/color.json) · `node:data:color:pixel2`. Get a pixel Color at a specific location from a Graphic. Unit coordinates range from zero to one; pixel coordinates use pixel-center indices.
 - **Color / RGBA Components** — Free. [JSON](../nodes/data/color.json) · `node:data:color:rgbaComponents`. Get the red, green, blue and alpha Float components of a Color.
 - **Color / RGBA Construct** — Free. [JSON](../nodes/data/color.json) · `node:data:color:rgbaConstruct`. Construct a Color from red, green, blue and alpha Floats.
 - **Color / Relay** — Free. [JSON](../nodes/data/color.json) · `node:data:color:relay`. Relay a Color. This node has no effect. Tho useful to define a type when wiring to generics.
 - **Color / Shift** — Free. [JSON](../nodes/data/color.json) · `node:data:color:shift`. Shift hue, change saturation and tint.
 - **Color / State** — Free. [JSON](../nodes/data/color.json) · `node:data:color:state`. Store a Color.
-- **Color / Voxel** — Pro. [JSON](../nodes/data/color.json) · `node:data:color:voxel`. Get a voxel Color at a specific position from a 3D Graphic.
+- **Color / Voxel** — Free. [JSON](../nodes/data/color.json) · `node:data:color:voxel`. Get a voxel Color at a specific position from a 3D Graphic.
 - **Date / Components** — Free. [JSON](../nodes/data/date.json) · `node:data:date:components`. Split up a date into its components.
 - **Date / Construct** — Free. [JSON](../nodes/data/date.json) · `node:data:date:construct`. Create a date from components.
 - **Date / Distance** — Free; deprecated; replacement node:data:date:duration. [JSON](../nodes/data/date.json) · `node:data:date:distance`. Measure the time distance between two dates in seconds.

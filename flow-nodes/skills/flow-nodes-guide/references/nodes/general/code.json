@@ -40,11 +40,11 @@
       "links": [
         {
           "title": "Guide",
-          "url": "https://flownodes.notion.site/Script-Guide-27f9a07f8bd980e9acc4f80c576b82c9"
+          "url": "https://flownodes.app/docs/guides/script"
         },
         {
           "title": "Reference",
-          "url": "https://flownodes.notion.site/Script-Reference-2629a07f8bd980969391fa86435755e3"
+          "url": "https://flownodes.app/docs/references/script"
         }
       ],
       "name": "Script",
@@ -110,11 +110,11 @@
       "links": [
         {
           "title": "Guide",
-          "url": "https://flownodes.notion.site/Shader-Guide-27f9a07f8bd980429f80f94afbbb1591"
+          "url": "https://flownodes.app/docs/guides/shader"
         },
         {
           "title": "Reference",
-          "url": "https://flownodes.notion.site/Shader-Reference-27f9a07f8bd98031bf09e6c8bd1ff6d0"
+          "url": "https://flownodes.app/docs/references/shader"
         },
         {
           "title": "Metal Specification",
@@ -143,8 +143,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,

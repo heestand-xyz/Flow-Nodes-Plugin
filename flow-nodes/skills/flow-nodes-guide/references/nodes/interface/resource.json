@@ -553,20 +553,20 @@
         },
         {
           "capacity": "mono",
-          "direction": "binding",
-          "level": "external",
-          "name": "Frame Index",
-          "typeName": "frameIndexIn",
-          "valueType": "raw:core:int",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
           "direction": "direct",
           "level": "external",
           "name": "Playing",
           "typeName": "isPlayingIn",
           "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Frame Index",
+          "typeName": "frameIndexIn",
+          "valueType": "raw:core:int",
           "way": "in"
         },
         {

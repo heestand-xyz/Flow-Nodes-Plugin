@@ -725,7 +725,7 @@
           "way": "in"
         }
       ],
-      "isPro": true,
+      "isPro": false,
       "name": "Pixel",
       "newInAppVersion": "2.1.0",
       "outLets": [
@@ -756,8 +756,8 @@
           "isHidden": false,
           "maximumValue": {
             "constantValue": [
-              1000,
-              1000
+              1920,
+              1080
             ],
             "coreType": "point",
             "mode": {
@@ -1294,7 +1294,7 @@
           "way": "in"
         }
       ],
-      "isPro": true,
+      "isPro": false,
       "name": "Voxel",
       "newInAppVersion": "27.0.0",
       "outLets": [

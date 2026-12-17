@@ -38,6 +38,7 @@
         {
           "capacity": "mono",
           "direction": "direct",
+          "info": "Add fine noise to shaded mesh colors to reduce visible banding in gradients.",
           "level": "external",
           "name": "Dither",
           "typeName": "ditherIn",
@@ -127,8 +128,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,
@@ -195,6 +196,7 @@
               "typeName": "four"
             }
           ],
+          "info": "Samples per pixel for smoothing geometry edges. Choose One when Depth is enabled.",
           "isHidden": false,
           "name": "Sample Count",
           "type": "typedEnum",
@@ -219,6 +221,7 @@
               "typeName": "four"
             }
           ],
+          "info": "Samples taken per voxel along a ray through a volume. Higher counts smooth the volume at a higher rendering cost.",
           "isHidden": false,
           "name": "Voxel Sample Count",
           "type": "typedEnum",
@@ -227,6 +230,7 @@
         {
           "defaultValue": false,
           "inLetTypeName": "ditherIn",
+          "info": "Add fine noise to shaded mesh colors to reduce visible banding in gradients.",
           "isHidden": false,
           "name": "Dither",
           "type": "variable",
@@ -282,7 +286,7 @@
           "defaultValue": false,
           "inLetTypeName": "normalizeDepthIn",
           "info": "Normalize the depth based on content, to be more visible.",
-          "isHidden": false,
+          "isHidden": true,
           "name": "Normalize Depth",
           "type": "variable",
           "typeName": "normalizeDepth",
@@ -461,8 +465,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,

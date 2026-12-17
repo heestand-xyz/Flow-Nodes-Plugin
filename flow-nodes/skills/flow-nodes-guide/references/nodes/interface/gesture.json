@@ -142,24 +142,6 @@
         },
         {
           "capacity": "mono",
-          "direction": "binding",
-          "level": "external",
-          "name": "Active",
-          "typeName": "activeIn",
-          "valueType": "raw:core:bool",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "binding",
-          "level": "external",
-          "name": "Location",
-          "typeName": "locationIn",
-          "valueType": "raw:core:point",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
           "direction": "direct",
           "info": "Add a Coordinate Space node downstream to reference its frame.",
           "level": "external",
@@ -175,6 +157,24 @@
           "name": "Minimum Distance",
           "typeName": "minimumDistanceIn",
           "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Active",
+          "typeName": "activeIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Location",
+          "typeName": "locationIn",
+          "valueType": "raw:core:point",
           "way": "in"
         }
       ],
@@ -718,6 +718,15 @@
         },
         {
           "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Minimum Scale Delta",
+          "typeName": "minimumScaleDeltaIn",
+          "valueType": "raw:core:float",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
           "direction": "binding",
           "level": "external",
           "name": "Active",
@@ -740,15 +749,6 @@
           "level": "external",
           "name": "Magnification",
           "typeName": "magnificationIn",
-          "valueType": "raw:core:float",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
-          "name": "Minimum Scale Delta",
-          "typeName": "minimumScaleDeltaIn",
           "valueType": "raw:core:float",
           "way": "in"
         }
@@ -833,6 +833,63 @@
       "typePath": "node:interface:gesture:magnify2",
       "isVisible": true,
       "sourceRoute": "/docs/nodes/interface/gesture/magnify2"
+    },
+    {
+      "complexity": "advanced",
+      "docs": "Track simultaneous touches as a keyed list of local point locations, measured from the view’s top-left corner. Each touch keeps its integer index until release or cancellation removes it upstream.",
+      "familyName": "Interface",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "View",
+          "typeName": "viewIn",
+          "valueType": "raw:view",
+          "way": "in"
+        },
+        {
+          "capacity": "lex",
+          "direction": "binding",
+          "info": "Active touch indices and local locations in points. Releasing a touch removes its key and value upstream.",
+          "keyType": "raw:core:int",
+          "level": "external",
+          "name": "Touches",
+          "typeName": "touchesIn",
+          "valueType": "raw:core:point",
+          "way": "in"
+        }
+      ],
+      "isPro": true,
+      "name": "Multi Touch",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "View",
+          "typeName": "viewOut",
+          "valueType": "raw:view",
+          "way": "out"
+        }
+      ],
+      "parentName": "Gesture",
+      "platforms": [
+        "iOS",
+        "macOS"
+      ],
+      "properties": [],
+      "replacesTypePaths": [],
+      "tags": [
+        "Touch",
+        "Multitouch",
+        "Finger",
+        "Drag"
+      ],
+      "typePath": "node:interface:gesture:multiTouch",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/interface/gesture/multiTouch"
     },
     {
       "complexity": "basic",
@@ -973,15 +1030,6 @@
         },
         {
           "capacity": "mono",
-          "direction": "binding",
-          "level": "external",
-          "name": "Location",
-          "typeName": "locationIn",
-          "valueType": "raw:core:point",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
           "direction": "direct",
           "info": "Add a Coordinate Space node downstream to reference its frame.",
           "level": "external",
@@ -997,6 +1045,15 @@
           "name": "Count",
           "typeName": "countIn",
           "valueType": "raw:core:int",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "level": "external",
+          "name": "Location",
+          "typeName": "locationIn",
+          "valueType": "raw:core:point",
           "way": "in"
         }
       ],

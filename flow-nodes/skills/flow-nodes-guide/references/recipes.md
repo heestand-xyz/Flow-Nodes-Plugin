@@ -79,9 +79,15 @@ Records: [`node:data:float:state`](nodes/data/float.json), [`node:general:generi
 
 ## Render a cube
 
-Create current **Cube — 3D Geometry / Shape** (`cube2`), **Perspective — 3D Spatial / Camera**, **Directional — 3D Spatial / Light**, and **3D Render — Graphic / Engine** (`kagamiRender`). Use the camera and geometry defaults as a starting point and adjust framing if needed.
+Create **Box — 3D Geometry / Shape** (`cube2`), **Perspective — 3D Spatial / Camera**, **Directional — 3D Spatial / Light**, and **3D Render — Graphic / Engine** (`kagamiRender`). The default Box size of 1 × 1 × 1 makes a cube.
 
-The Render node has one Multi **Entities** input. The cube, camera, and light feed that input through the supported 3D-to-Entity conversions described in the 3D Reference. There is no separate Camera inlet on this Render node. Inspect the producer JSON for its exact outlet name before presenting the final wiring table. Display Render **Graphic**.
+| From · outlet | To · inlet |
+| --- | --- |
+| Box · Geometry | 3D Render · Entities |
+| Perspective · Camera | 3D Render · Entities |
+| Directional · Light | 3D Render · Entities |
+
+All three wires go into the same Multi **Entities** inlet using the conversions described in the [3D Reference](articles/references-3d.md). **Camera Index** selects a camera from the entities. Display **3D Render · Graphic** and adjust the camera position to frame the cube.
 
 For clones, add **Clone Transform — 3D Spatial / Entity**, which requires Pro access, and a list of 3D transforms, for example the 3D Point Grid used with conversion in the 3D Guide. Feed the cube into Clone Transform **Entity**, transforms into **Transforms**, and its Entity output into Render **Entities** alongside the camera and light. Do not mix this with the deprecated Geometry Clones signature.
 

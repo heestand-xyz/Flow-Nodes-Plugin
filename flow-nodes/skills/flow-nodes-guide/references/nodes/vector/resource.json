@@ -561,6 +561,7 @@
       ],
       "replacesTypePaths": [],
       "tags": [
+        "Shape",
         "LSystem",
         "Lindenmayer",
         "Fractal",
@@ -661,18 +662,18 @@
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Reference",
-          "typeName": "referenceIn",
-          "valueType": "raw:graphic",
+          "name": "Resolution",
+          "typeName": "resolutionIn",
+          "valueType": "raw:core:size",
           "way": "in"
         },
         {
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
-          "name": "Resolution",
-          "typeName": "resolutionIn",
-          "valueType": "raw:core:size",
+          "name": "Reference",
+          "typeName": "referenceIn",
+          "valueType": "raw:graphic",
           "way": "in"
         },
         {

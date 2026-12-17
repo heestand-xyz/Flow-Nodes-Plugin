@@ -736,6 +736,15 @@
       "familyName": "3D Graphic",
       "inLets": [
         {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Resolution",
+          "typeName": "outputResolutionIn",
+          "valueType": "raw:core:size3D",
+          "way": "in"
+        },
+        {
           "capacity": "lex",
           "direction": "direct",
           "keyType": "raw:core:float",
@@ -743,15 +752,6 @@
           "name": "Color Stops",
           "typeName": "colorStopsIn",
           "valueType": "raw:core:color",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
-          "name": "Resolution",
-          "typeName": "outputResolutionIn",
-          "valueType": "raw:core:size3D",
           "way": "in"
         },
         {

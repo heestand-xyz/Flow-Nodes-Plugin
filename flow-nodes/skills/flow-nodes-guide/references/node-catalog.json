@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "sourceSchemaVersion": 2,
-  "appVersion": "27.5.0",
-  "snapshotDate": "2026-11-16",
-  "nodeGroupCount": 95,
+  "sourceSchemaVersion": 3,
+  "appVersion": "27.7.0",
+  "snapshotDate": "2026-12-17",
+  "nodeGroupCount": 101,
   "families": [
     {
       "description": "General nodes.",
@@ -54,6 +54,11 @@
       "description": "Video nodes.",
       "key": "video",
       "name": "Video"
+    },
+    {
+      "description": "Nodes for paired left-eye and right-eye graphics.",
+      "key": "stereoGraphic",
+      "name": "Stereo Graphic"
     },
     {
       "description": "Lookup nodes. Color LUTs.",
@@ -249,6 +254,16 @@
       "typeName": "node-container-map-loop"
     },
     {
+      "typePath": "node:container:map:projection",
+      "name": "Projection",
+      "familyName": "Container",
+      "parentName": "Map",
+      "isVisible": true,
+      "isPro": true,
+      "reference": "nodes/container/map.json",
+      "typeName": "node-container-map-projection"
+    },
+    {
       "typePath": "node:container:map:reduce",
       "name": "Reduce",
       "familyName": "Container",
@@ -277,6 +292,16 @@
       "isPro": false,
       "reference": "nodes/container/map.json",
       "typeName": "node-container-map-sort"
+    },
+    {
+      "typePath": "node:container:map:stereoEdit",
+      "name": "Stereo Edit",
+      "familyName": "Container",
+      "parentName": "Map",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/container/map.json",
+      "typeName": "node-container-map-stereoEdit"
     },
     {
       "typePath": "node:container:map:tool",
@@ -644,7 +669,7 @@
       "familyName": "Data",
       "parentName": "Color",
       "isVisible": false,
-      "isPro": true,
+      "isPro": false,
       "reference": "nodes/data/color.json",
       "typeName": "node-data-color-pixel",
       "replacedByTypePath": "node:data:color:pixel2"
@@ -715,7 +740,7 @@
       "familyName": "Data",
       "parentName": "Color",
       "isVisible": true,
-      "isPro": true,
+      "isPro": false,
       "reference": "nodes/data/color.json",
       "typeName": "node-data-color-voxel"
     },
@@ -2331,6 +2356,46 @@
       "typeName": "node-general-generic-compare"
     },
     {
+      "typePath": "node:general:generic:convert",
+      "name": "Auto Convert",
+      "familyName": "General",
+      "parentName": "Generic",
+      "isVisible": false,
+      "isPro": false,
+      "reference": "nodes/general/generic.json",
+      "typeName": "node-general-generic-convert"
+    },
+    {
+      "typePath": "node:general:generic:convertFromList",
+      "name": "Auto Convert from List",
+      "familyName": "General",
+      "parentName": "Generic",
+      "isVisible": false,
+      "isPro": false,
+      "reference": "nodes/general/generic.json",
+      "typeName": "node-general-generic-convertFromList"
+    },
+    {
+      "typePath": "node:general:generic:convertList",
+      "name": "Auto Convert List",
+      "familyName": "General",
+      "parentName": "Generic",
+      "isVisible": false,
+      "isPro": false,
+      "reference": "nodes/general/generic.json",
+      "typeName": "node-general-generic-convertList"
+    },
+    {
+      "typePath": "node:general:generic:convertToList",
+      "name": "Auto Convert to List",
+      "familyName": "General",
+      "parentName": "Generic",
+      "isVisible": false,
+      "isPro": false,
+      "reference": "nodes/general/generic.json",
+      "typeName": "node-general-generic-convertToList"
+    },
+    {
       "typePath": "node:general:generic:counter",
       "name": "Counter",
       "familyName": "General",
@@ -2589,6 +2654,16 @@
       "isPro": false,
       "reference": "nodes/general/keyedList.json",
       "typeName": "node-general-keyedList-select"
+    },
+    {
+      "typePath": "node:general:keyedList:state",
+      "name": "Core State",
+      "familyName": "General",
+      "parentName": "Keyed List",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/general/keyedList.json",
+      "typeName": "node-general-keyedList-state"
     },
     {
       "typePath": "node:general:keyedList:uniqueKeysWithValues",
@@ -3269,7 +3344,7 @@
     },
     {
       "typePath": "node:geometry:shape:cube2",
-      "name": "Cube",
+      "name": "Box",
       "familyName": "3D Geometry",
       "parentName": "Shape",
       "isVisible": true,
@@ -3594,7 +3669,7 @@
       "familyName": "Graphic",
       "parentName": "Convert",
       "isVisible": false,
-      "isPro": true,
+      "isPro": false,
       "reference": "nodes/graphic/convert.json",
       "typeName": "node-graphic-convert-cornerPin",
       "replacedByTypePath": "node:graphic:convert:cornerPin2"
@@ -3650,6 +3725,16 @@
       "typeName": "node-graphic-convert-cubeMapToEquirect"
     },
     {
+      "typePath": "node:graphic:convert:demap",
+      "name": "Demap",
+      "familyName": "Graphic",
+      "parentName": "Convert",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/convert.json",
+      "typeName": "node-graphic-convert-demap"
+    },
+    {
       "typePath": "node:graphic:convert:equirectOrientation",
       "name": "Equirect Orientation",
       "familyName": "Graphic",
@@ -3668,6 +3753,16 @@
       "isPro": true,
       "reference": "nodes/graphic/convert.json",
       "typeName": "node-graphic-convert-equirectToCubeMap"
+    },
+    {
+      "typePath": "node:graphic:convert:extrapolate",
+      "name": "Extrapolate",
+      "familyName": "Graphic",
+      "parentName": "Convert",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/convert.json",
+      "typeName": "node-graphic-convert-extrapolate"
     },
     {
       "typePath": "node:graphic:convert:faceDetection",
@@ -3922,8 +4017,18 @@
       "typeName": "node-graphic-modifierEffect-transformBlend"
     },
     {
+      "typePath": "node:graphic:resource:bracketingPhotoCamera",
+      "name": "Bracketing Photo Camera",
+      "familyName": "Graphic",
+      "parentName": "Resource",
+      "isVisible": true,
+      "isPro": true,
+      "reference": "nodes/graphic/resource.json",
+      "typeName": "node-graphic-resource-bracketingPhotoCamera"
+    },
+    {
       "typePath": "node:graphic:resource:camera",
-      "name": "Camera",
+      "name": "Live Camera",
       "familyName": "Graphic",
       "parentName": "Resource",
       "isVisible": true,
@@ -4013,6 +4118,16 @@
       "typeName": "node-graphic-resource-paint"
     },
     {
+      "typePath": "node:graphic:resource:photoCamera",
+      "name": "Photo Camera",
+      "familyName": "Graphic",
+      "parentName": "Resource",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/resource.json",
+      "typeName": "node-graphic-resource-photoCamera"
+    },
+    {
       "typePath": "node:graphic:resource:qrCode",
       "name": "QR Code",
       "familyName": "Graphic",
@@ -4061,6 +4176,86 @@
       "isPro": false,
       "reference": "nodes/graphic/resource.json",
       "typeName": "node-graphic-resource-state"
+    },
+    {
+      "typePath": "node:graphic:shape:arc",
+      "name": "Arc",
+      "familyName": "Graphic",
+      "parentName": "Shape",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/shape.json",
+      "typeName": "node-graphic-shape-arc"
+    },
+    {
+      "typePath": "node:graphic:shape:area",
+      "name": "Area",
+      "familyName": "Graphic",
+      "parentName": "Shape",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/shape.json",
+      "typeName": "node-graphic-shape-area"
+    },
+    {
+      "typePath": "node:graphic:shape:circle",
+      "name": "Circle",
+      "familyName": "Graphic",
+      "parentName": "Shape",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/shape.json",
+      "typeName": "node-graphic-shape-circle"
+    },
+    {
+      "typePath": "node:graphic:shape:line",
+      "name": "Line",
+      "familyName": "Graphic",
+      "parentName": "Shape",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/shape.json",
+      "typeName": "node-graphic-shape-line"
+    },
+    {
+      "typePath": "node:graphic:shape:polygon",
+      "name": "Polygon",
+      "familyName": "Graphic",
+      "parentName": "Shape",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/shape.json",
+      "typeName": "node-graphic-shape-polygon"
+    },
+    {
+      "typePath": "node:graphic:shape:polyline",
+      "name": "Polyline",
+      "familyName": "Graphic",
+      "parentName": "Shape",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/shape.json",
+      "typeName": "node-graphic-shape-polyline"
+    },
+    {
+      "typePath": "node:graphic:shape:rectangle",
+      "name": "Rectangle",
+      "familyName": "Graphic",
+      "parentName": "Shape",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/shape.json",
+      "typeName": "node-graphic-shape-rectangle"
+    },
+    {
+      "typePath": "node:graphic:shape:star",
+      "name": "Star",
+      "familyName": "Graphic",
+      "parentName": "Shape",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic/shape.json",
+      "typeName": "node-graphic-shape-star"
     },
     {
       "typePath": "node:graphic:solid:color",
@@ -4598,6 +4793,16 @@
       "typeName": "node-graphic3D-modifierEffect-mask"
     },
     {
+      "typePath": "node:graphic3D:resource:convertFromDistanceField",
+      "name": "Convert from Distance Field",
+      "familyName": "3D Graphic",
+      "parentName": "Resource",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/graphic3D/resource.json",
+      "typeName": "node-graphic3D-resource-convertFromDistanceField"
+    },
+    {
       "typePath": "node:graphic3D:resource:convertFromGraphic",
       "name": "Convert from Graphic",
       "familyName": "3D Graphic",
@@ -5048,6 +5253,16 @@
       "isPro": false,
       "reference": "nodes/interface/gesture.json",
       "typeName": "node-interface-gesture-magnify2"
+    },
+    {
+      "typePath": "node:interface:gesture:multiTouch",
+      "name": "Multi Touch",
+      "familyName": "Interface",
+      "parentName": "Gesture",
+      "isVisible": true,
+      "isPro": true,
+      "reference": "nodes/interface/gesture.json",
+      "typeName": "node-interface-gesture-multiTouch"
     },
     {
       "typePath": "node:interface:gesture:tap",
@@ -5834,6 +6049,176 @@
       "typeName": "node-spatial-camera-state"
     },
     {
+      "typePath": "node:spatial:camera:stereoRig",
+      "name": "Stereo Rig",
+      "familyName": "3D Spatial",
+      "parentName": "Camera",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/camera.json",
+      "typeName": "node-spatial-camera-stereoRig"
+    },
+    {
+      "typePath": "node:spatial:distanceField:box",
+      "name": "Box",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-box"
+    },
+    {
+      "typePath": "node:spatial:distanceField:capsule",
+      "name": "Capsule",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-capsule"
+    },
+    {
+      "typePath": "node:spatial:distanceField:cone",
+      "name": "Cone",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-cone"
+    },
+    {
+      "typePath": "node:spatial:distanceField:cylinder",
+      "name": "Cylinder",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-cylinder"
+    },
+    {
+      "typePath": "node:spatial:distanceField:intersect",
+      "name": "Intersect",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-intersect"
+    },
+    {
+      "typePath": "node:spatial:distanceField:offset",
+      "name": "Offset",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-offset"
+    },
+    {
+      "typePath": "node:spatial:distanceField:pyramid",
+      "name": "Pyramid",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-pyramid"
+    },
+    {
+      "typePath": "node:spatial:distanceField:shell",
+      "name": "Shell",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-shell"
+    },
+    {
+      "typePath": "node:spatial:distanceField:smoothIntersect",
+      "name": "Smooth Intersect",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-smoothIntersect"
+    },
+    {
+      "typePath": "node:spatial:distanceField:smoothSubtract",
+      "name": "Smooth Subtract",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-smoothSubtract"
+    },
+    {
+      "typePath": "node:spatial:distanceField:smoothUnion",
+      "name": "Smooth Union",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-smoothUnion"
+    },
+    {
+      "typePath": "node:spatial:distanceField:sphere",
+      "name": "Sphere",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-sphere"
+    },
+    {
+      "typePath": "node:spatial:distanceField:subtract",
+      "name": "Subtract",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-subtract"
+    },
+    {
+      "typePath": "node:spatial:distanceField:torus",
+      "name": "Torus",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-torus"
+    },
+    {
+      "typePath": "node:spatial:distanceField:transform",
+      "name": "Transform",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-transform"
+    },
+    {
+      "typePath": "node:spatial:distanceField:union",
+      "name": "Union",
+      "familyName": "3D Spatial",
+      "parentName": "Distance Field",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/distanceField.json",
+      "typeName": "node-spatial-distanceField-union"
+    },
+    {
       "typePath": "node:spatial:entity:cloneTransform",
       "name": "Clone Transform",
       "familyName": "3D Spatial",
@@ -6094,6 +6479,16 @@
       "typeName": "node-spatial-light-point"
     },
     {
+      "typePath": "node:spatial:material:distance",
+      "name": "Distance",
+      "familyName": "3D Spatial",
+      "parentName": "Material",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/spatial/material.json",
+      "typeName": "node-spatial-material-distance"
+    },
+    {
       "typePath": "node:spatial:material:simple",
       "name": "Simple",
       "familyName": "3D Spatial",
@@ -6112,6 +6507,86 @@
       "isPro": false,
       "reference": "nodes/spatial/material.json",
       "typeName": "node-spatial-material-unlit"
+    },
+    {
+      "typePath": "node:stereoGraphic:convert:components",
+      "name": "Components",
+      "familyName": "Stereo Graphic",
+      "parentName": "Convert",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/stereoGraphic/convert.json",
+      "typeName": "node-stereoGraphic-convert-components"
+    },
+    {
+      "typePath": "node:stereoGraphic:engine:kagamiRender",
+      "name": "3D Render",
+      "familyName": "Stereo Graphic",
+      "parentName": "Engine",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/stereoGraphic/engine.json",
+      "typeName": "node-stereoGraphic-engine-kagamiRender"
+    },
+    {
+      "typePath": "node:stereoGraphic:modifier:listRelay",
+      "name": "List Relay",
+      "familyName": "Stereo Graphic",
+      "parentName": "Modifier",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/stereoGraphic/modifier.json",
+      "typeName": "node-stereoGraphic-modifier-listRelay"
+    },
+    {
+      "typePath": "node:stereoGraphic:modifier:relay",
+      "name": "Relay",
+      "familyName": "Stereo Graphic",
+      "parentName": "Modifier",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/stereoGraphic/modifier.json",
+      "typeName": "node-stereoGraphic-modifier-relay"
+    },
+    {
+      "typePath": "node:stereoGraphic:resource:construct",
+      "name": "Construct",
+      "familyName": "Stereo Graphic",
+      "parentName": "Resource",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/stereoGraphic/resource.json",
+      "typeName": "node-stereoGraphic-resource-construct"
+    },
+    {
+      "typePath": "node:stereoGraphic:resource:listState",
+      "name": "List State",
+      "familyName": "Stereo Graphic",
+      "parentName": "Resource",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/stereoGraphic/resource.json",
+      "typeName": "node-stereoGraphic-resource-listState"
+    },
+    {
+      "typePath": "node:stereoGraphic:resource:metadata",
+      "name": "Metadata",
+      "familyName": "Stereo Graphic",
+      "parentName": "Resource",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/stereoGraphic/resource.json",
+      "typeName": "node-stereoGraphic-resource-metadata"
+    },
+    {
+      "typePath": "node:stereoGraphic:resource:state",
+      "name": "State",
+      "familyName": "Stereo Graphic",
+      "parentName": "Resource",
+      "isVisible": true,
+      "isPro": false,
+      "reference": "nodes/stereoGraphic/resource.json",
+      "typeName": "node-stereoGraphic-resource-state"
     },
     {
       "typePath": "node:vector:info:boundingBox",

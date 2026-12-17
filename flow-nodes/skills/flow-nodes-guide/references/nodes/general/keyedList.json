@@ -125,6 +125,15 @@
       "familyName": "General",
       "inLets": [
         {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Reverse Order",
+          "typeName": "reverseOrderIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
           "capacity": "lex",
           "direction": "direct",
           "keyType": "generic",
@@ -132,15 +141,6 @@
           "name": "Values",
           "typeName": "valuesIn",
           "valueType": "generic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
-          "name": "Reverse Order",
-          "typeName": "reverseOrderIn",
-          "valueType": "raw:core:bool",
           "way": "in"
         }
       ],
@@ -403,6 +403,82 @@
       "sourceRoute": "/docs/nodes/general/keyedList/select"
     },
     {
+      "complexity": "advanced",
+      "docs": "Stores keyed core values and accepts changes through bindings. Key and value types are inferred from connected bindings. Stored entries persist when disconnected and when the flow is saved. Removing all entries allows new types to be inferred. Media is not supported in this node.",
+      "familyName": "General",
+      "inLets": [],
+      "isPro": false,
+      "name": "Core State",
+      "newInAppVersion": "27.6.0",
+      "outLets": [
+        {
+          "capacity": "lex",
+          "direction": "binding",
+          "info": "Stored keyed values. Key and value types are inferred from connected bindings and must be core types.",
+          "keyType": "generic",
+          "level": "external",
+          "name": "Values",
+          "supportedGenericRawTypes": [
+            "core:angle",
+            "core:angle3D",
+            "core:bool",
+            "core:camera",
+            "core:color",
+            "core:date",
+            "core:duration",
+            "core:float",
+            "core:int",
+            "core:keyframe",
+            "core:light",
+            "core:point",
+            "core:point3D",
+            "core:quaternion",
+            "core:rect",
+            "core:rect3D",
+            "core:size",
+            "core:size3D",
+            "core:stereoCamera",
+            "core:string",
+            "core:transform",
+            "core:transform3D",
+            "core:vectorPoint",
+            "core:vectorPoint3D",
+            "core:vertex"
+          ],
+          "typeName": "valuesOut",
+          "valueType": "generic",
+          "way": "out"
+        }
+      ],
+      "parentName": "Keyed List",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "isHidden": true,
+          "name": "State",
+          "type": "item",
+          "typeName": "keyedListState"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Dictionary",
+        "Key",
+        "Value",
+        "Binding",
+        "Store",
+        "Save",
+        "Persist"
+      ],
+      "typePath": "node:general:keyedList:state",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/general/keyedList/state"
+    },
+    {
       "complexity": "basic",
       "docs": "Create a keyed list from unique keys and matching values.",
       "familyName": "General",
@@ -462,6 +538,15 @@
       "familyName": "General",
       "inLets": [
         {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Reverse Order",
+          "typeName": "reverseOrderIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        },
+        {
           "capacity": "lex",
           "direction": "direct",
           "keyType": "generic",
@@ -469,15 +554,6 @@
           "name": "Values",
           "typeName": "valuesIn",
           "valueType": "generic",
-          "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
-          "name": "Reverse Order",
-          "typeName": "reverseOrderIn",
-          "valueType": "raw:core:bool",
           "way": "in"
         }
       ],

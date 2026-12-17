@@ -203,13 +203,13 @@
     },
     {
       "complexity": "basic",
-      "docs": "A cube with calculated normals, chamfer or truly round spherical corners. Cube map (cross, 4x3 atlas) UVs are used when corner radius is zero.",
+      "docs": "A box with calculated normals and optional chamfered or rounded corners. With a corner radius of zero, the UVs use a 4×3 cross-layout cube map.",
       "familyName": "3D Geometry",
       "inLets": [
         {
           "capacity": "mono",
           "direction": "direct",
-          "info": "The cube size in width, height, and depth.",
+          "info": "The width, height, and depth of the box.",
           "level": "external",
           "name": "Size",
           "typeName": "sizeIn",
@@ -248,7 +248,7 @@
         }
       ],
       "isPro": false,
-      "name": "Cube",
+      "name": "Box",
       "newInAppVersion": "4.0.0",
       "outLets": [
         {
@@ -275,7 +275,7 @@
             "width": 1
           },
           "inLetTypeName": "sizeIn",
-          "info": "The cube size in width, height, and depth.",
+          "info": "The width, height, and depth of the box.",
           "isHidden": false,
           "name": "Size",
           "type": "variable",
@@ -341,7 +341,7 @@
         "node:geometry:shape:cube"
       ],
       "tags": [
-        "Box",
+        "Cube",
         "Normals",
         "Chamfer",
         "Rounded"

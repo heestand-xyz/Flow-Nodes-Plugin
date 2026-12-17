@@ -481,7 +481,7 @@
           "way": "in"
         }
       ],
-      "isPro": true,
+      "isPro": false,
       "name": "Corner Pin",
       "newInAppVersion": "1.0.0",
       "outLets": [
@@ -896,6 +896,15 @@
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
+          "name": "Resolution",
+          "typeName": "resolutionIn",
+          "valueType": "raw:core:size",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
           "name": "Top Left",
           "typeName": "topLeftIn",
           "valueType": "raw:core:point",
@@ -970,6 +979,67 @@
         "visionOS"
       ],
       "properties": [
+        {
+          "defaultVariableMode": "spatial",
+          "inLetTypeName": "resolutionIn",
+          "isHidden": false,
+          "maximumValue": {
+            "coreType": "size",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 1
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "coreType": "size",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    },
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "name": "Resolution",
+          "type": "variable",
+          "typeName": "resolution",
+          "valueType": "raw:core:size"
+        },
         {
           "defaultVariableMode": "spatial",
           "inLetTypeName": "topLeftIn",
@@ -1660,7 +1730,7 @@
     },
     {
       "complexity": "advanced",
-      "docs": "Align six face graphics into one cube map, a horizontal cross in a 4x3 atlas. The layout matches the cube UVs, so the result can be used as a texture on a Cube node. All six graphics need the same resolution, each seen from the outside of the cube.",
+      "docs": "Arrange cube faces in a 4x3 horizontal cross that matches the Cube node’s UVs. Use graphics of the same resolution, each viewed from outside the cube. Missing faces are transparent.",
       "familyName": "Graphic",
       "inLets": [
         {
@@ -1836,6 +1906,157 @@
       "typePath": "node:graphic:convert:cubeMapToEquirect",
       "isVisible": true,
       "sourceRoute": "/docs/nodes/graphic/convert/cubeMapToEquirect"
+    },
+    {
+      "complexity": "advanced",
+      "docs": "Run Demap on a warped UV map to save its 32-bit inverse in Graphic State. Use that state with Remap to undo the warp on images or video. Gaps are interpolated from nearby coordinates. Overlapping regions cannot be fully recovered.",
+      "familyName": "Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Red and green give the horizontal and vertical coordinates. Transparent pixels are ignored.",
+          "level": "external",
+          "name": "UV Map",
+          "typeName": "graphicIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "binding",
+          "info": "Connect Graphic State here to save the inverse UV map for Remap.",
+          "level": "external",
+          "name": "Inverse UV Map",
+          "typeName": "inverseUVMapIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Size of the saved inverse UV map.",
+          "level": "external",
+          "name": "Resolution",
+          "typeName": "resolutionIn",
+          "valueType": "raw:core:size",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Run",
+          "typeName": "runIn",
+          "valueType": "raw:action",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Cancel",
+          "typeName": "cancelIn",
+          "valueType": "raw:action",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Demap",
+      "newInAppVersion": "27.7.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "On while calculating and saving the inverse UV map.",
+          "level": "external",
+          "name": "Processing",
+          "typeName": "processingOut",
+          "valueType": "raw:core:bool",
+          "way": "out"
+        }
+      ],
+      "parentName": "Convert",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultValue": [
+            1920,
+            1080
+          ],
+          "inLetTypeName": "resolutionIn",
+          "info": "Size of the saved inverse UV map.",
+          "isHidden": false,
+          "name": "Resolution",
+          "type": "variable",
+          "typeName": "resolution",
+          "valueType": "raw:core:size"
+        },
+        {
+          "defaultEnumCase": {
+            "name": "Medium",
+            "typeName": "medium"
+          },
+          "enumCases": [
+            {
+              "name": "Draft",
+              "typeName": "draft"
+            },
+            {
+              "name": "Low",
+              "typeName": "low"
+            },
+            {
+              "name": "Medium",
+              "typeName": "medium"
+            },
+            {
+              "name": "High",
+              "typeName": "high"
+            },
+            {
+              "name": "Ultra",
+              "typeName": "ultra"
+            }
+          ],
+          "info": "Higher quality uses a finer grid to follow smaller details in the warp.",
+          "isHidden": false,
+          "name": "Quality",
+          "type": "typedEnum",
+          "typeName": "quality"
+        },
+        {
+          "info": "Calculate and save the inverse UV map.",
+          "isHidden": false,
+          "name": "Run",
+          "type": "action",
+          "typeName": "run"
+        },
+        {
+          "info": "Stop the current calculation.",
+          "isHidden": true,
+          "name": "Cancel",
+          "type": "action",
+          "typeName": "cancel"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Inverse",
+        "UV",
+        "Remap",
+        "Unwarp",
+        "Projection",
+        "Mapping",
+        "Calibration"
+      ],
+      "typePath": "node:graphic:convert:demap",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/graphic/convert/demap"
     },
     {
       "complexity": "advanced",
@@ -2036,6 +2257,460 @@
       "typePath": "node:graphic:convert:equirectToCubeMap",
       "isVisible": true,
       "sourceRoute": "/docs/nodes/graphic/convert/equirectToCubeMap"
+    },
+    {
+      "complexity": "basic",
+      "docs": "Choose four corners in the input graphic to straighten that region and fill the output frame. To undo Corner Pin, use the same four points and Perspective setting.",
+      "familyName": "Graphic",
+      "inLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Graphic",
+          "typeName": "graphicIn",
+          "valueType": "raw:graphic",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Size of the rectangular output. By default it matches the input.",
+          "level": "external",
+          "name": "Resolution",
+          "typeName": "resolutionIn",
+          "valueType": "raw:core:size",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Top Left",
+          "typeName": "topLeftIn",
+          "valueType": "raw:core:point",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Top Right",
+          "typeName": "topRightIn",
+          "valueType": "raw:core:point",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Bottom Left",
+          "typeName": "bottomLeftIn",
+          "valueType": "raw:core:point",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Bottom Right",
+          "typeName": "bottomRightIn",
+          "valueType": "raw:core:point",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "info": "Correct perspective for a surface viewed at an angle. Turn this off to undo a bilinear warp.",
+          "level": "external",
+          "name": "Perspective",
+          "typeName": "perspectiveIn",
+          "valueType": "raw:core:bool",
+          "way": "in"
+        }
+      ],
+      "isPro": false,
+      "name": "Extrapolate",
+      "newInAppVersion": "27.7.0",
+      "outLets": [
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Graphic",
+          "typeName": "graphicOut",
+          "valueType": "raw:graphic",
+          "way": "out"
+        }
+      ],
+      "parentName": "Convert",
+      "platforms": [
+        "iOS",
+        "macOS",
+        "visionOS"
+      ],
+      "properties": [
+        {
+          "defaultVariableMode": "spatial",
+          "inLetTypeName": "resolutionIn",
+          "info": "Size of the rectangular output. By default it matches the input.",
+          "isHidden": false,
+          "maximumValue": {
+            "coreType": "size",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 1
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "coreType": "size",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    },
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "name": "Resolution",
+          "type": "variable",
+          "typeName": "resolution",
+          "valueType": "raw:core:size"
+        },
+        {
+          "defaultVariableMode": "spatial",
+          "inLetTypeName": "topLeftIn",
+          "isHidden": false,
+          "maximumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 1
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 0
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "name": "Top Left",
+          "type": "variable",
+          "typeName": "topLeft",
+          "valueType": "raw:core:point"
+        },
+        {
+          "defaultVariableMode": "spatial",
+          "inLetTypeName": "topRightIn",
+          "isHidden": false,
+          "maximumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 1
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 0
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "name": "Top Right",
+          "type": "variable",
+          "typeName": "topRight",
+          "valueType": "raw:core:point"
+        },
+        {
+          "defaultVariableMode": "spatial",
+          "inLetTypeName": "bottomLeftIn",
+          "isHidden": false,
+          "maximumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 1
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 0
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "name": "Bottom Left",
+          "type": "variable",
+          "typeName": "bottomLeft",
+          "valueType": "raw:core:point"
+        },
+        {
+          "defaultVariableMode": "spatial",
+          "inLetTypeName": "bottomRightIn",
+          "isHidden": false,
+          "maximumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 1
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "coreType": "point",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 0
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "name": "Bottom Right",
+          "type": "variable",
+          "typeName": "bottomRight",
+          "valueType": "raw:core:point"
+        },
+        {
+          "defaultValue": true,
+          "inLetTypeName": "perspectiveIn",
+          "info": "Correct perspective for a surface viewed at an angle. Turn this off to undo a bilinear warp.",
+          "isHidden": false,
+          "name": "Perspective",
+          "type": "variable",
+          "typeName": "perspective",
+          "valueType": "raw:core:bool"
+        }
+      ],
+      "replacesTypePaths": [],
+      "tags": [
+        "Corner Pin",
+        "Perspective",
+        "Rectify",
+        "Unwarp",
+        "Projection",
+        "Crop"
+      ],
+      "typePath": "node:graphic:convert:extrapolate",
+      "isVisible": true,
+      "sourceRoute": "/docs/nodes/graphic/convert/extrapolate"
     },
     {
       "complexity": "advanced",
@@ -2256,6 +2931,15 @@
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
+          "name": "Resolution",
+          "typeName": "resolutionIn",
+          "valueType": "raw:core:size",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
           "name": "X Count",
           "typeName": "xCountIn",
           "valueType": "raw:core:int",
@@ -2268,6 +2952,15 @@
           "name": "Y Count",
           "typeName": "yCountIn",
           "valueType": "raw:core:int",
+          "way": "in"
+        },
+        {
+          "capacity": "mono",
+          "direction": "direct",
+          "level": "external",
+          "name": "Save Points",
+          "typeName": "savePointsIn",
+          "valueType": "raw:action",
           "way": "in"
         },
         {
@@ -2299,15 +2992,6 @@
           "typeName": "perspectiveIn",
           "valueType": "raw:core:bool",
           "way": "in"
-        },
-        {
-          "capacity": "mono",
-          "direction": "direct",
-          "level": "external",
-          "name": "Save Points",
-          "typeName": "savePointsIn",
-          "valueType": "raw:action",
-          "way": "in"
         }
       ],
       "isPro": false,
@@ -2331,6 +3015,67 @@
         "visionOS"
       ],
       "properties": [
+        {
+          "defaultVariableMode": "spatial",
+          "inLetTypeName": "resolutionIn",
+          "isHidden": false,
+          "maximumValue": {
+            "coreType": "size",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 0
+                        },
+                        "fraction": 1
+                      }
+                    },
+                    {
+                      "flexible": {
+                        "axis": {
+                          "count": 2,
+                          "index": 1
+                        },
+                        "fraction": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "minimumValue": {
+            "coreType": "size",
+            "mode": {
+              "spatial": {
+                "_0": {
+                  "components": [
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    },
+                    {
+                      "fixed": {
+                        "value": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "variable"
+          },
+          "name": "Resolution",
+          "type": "variable",
+          "typeName": "resolution",
+          "valueType": "raw:core:size"
+        },
         {
           "defaultValue": 2,
           "inLetTypeName": "xCountIn",

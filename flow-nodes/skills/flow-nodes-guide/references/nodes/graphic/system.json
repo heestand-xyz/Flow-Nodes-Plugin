@@ -67,7 +67,7 @@
       "links": [
         {
           "title": "Guide",
-          "url": "https://flownodes.notion.site/Pixel-Particles-27e9a07f8bd98030bb4ff94099e03de9"
+          "url": "https://flownodes.app/docs/guides/pixel-particles"
         }
       ],
       "name": "Pixel Particles",
@@ -92,8 +92,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,
@@ -235,24 +235,6 @@
           "way": "in"
         },
         {
-          "capacity": "multi",
-          "direction": "direct",
-          "level": "external",
-          "name": "Transforms",
-          "typeName": "transformsIn",
-          "valueType": "raw:core:transform",
-          "way": "in"
-        },
-        {
-          "capacity": "multi",
-          "direction": "direct",
-          "level": "external",
-          "name": "Tints",
-          "typeName": "tintsIn",
-          "valueType": "raw:core:color",
-          "way": "in"
-        },
-        {
           "capacity": "mono",
           "direction": "direct",
           "level": "external",
@@ -287,6 +269,24 @@
           "typeName": "backgroundColorIn",
           "valueType": "raw:core:color",
           "way": "in"
+        },
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "level": "external",
+          "name": "Transforms",
+          "typeName": "transformsIn",
+          "valueType": "raw:core:transform",
+          "way": "in"
+        },
+        {
+          "capacity": "multi",
+          "direction": "direct",
+          "level": "external",
+          "name": "Tints",
+          "typeName": "tintsIn",
+          "valueType": "raw:core:color",
+          "way": "in"
         }
       ],
       "isPro": true,
@@ -312,8 +312,8 @@
       "properties": [
         {
           "defaultValue": [
-            1000,
-            1000
+            1920,
+            1080
           ],
           "inLetTypeName": "resolutionIn",
           "isHidden": false,
