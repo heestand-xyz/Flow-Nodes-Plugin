@@ -1,33 +1,23 @@
 # Flow Nodes
 
-Plugin with skills for agents to help with creating a flow of nodes and wires in Flow Nodes app for iPhone, iPad, Mac and Vision Pro.
+Get help building flows in [Flow Nodes](https://flownodes.app) on iPhone, iPad, Mac, and Vision Pro. The plugin gives your AI assistant a searchable node catalog and app guides so it can suggest nodes, name the ports to connect, and explain which properties to adjust.
 
-## Install
+## Install with AI
 
-Catalogs point to `./flow-nodes`, which holds one shared skill and reference bundle.
+Copy and paste this prompt into **Codex** or **Claude Code**.
 
-For **Codex**, run these commands from this folder with a CLI that supports `codex plugin`:
-
-```sh
-codex plugin marketplace add .
-codex plugin add flow-nodes@flow-nodes
+```text
+Install the Flow Nodes plugin from GitHub by following the instructions at https://github.com/heestand-xyz/Flow-Nodes-Plugin/blob/main/Installation.md
 ```
 
-Start a new session and select Flow Nodes. Supported desktop clients can also install it from the registered marketplace.
+Flow Nodes is distributed directly through GitHub. It isn’t listed in the official Codex or Claude plugin catalogs yet.
 
-For **Claude Code**, load the plugin for a local trial:
+For terminal commands, installation checks, or Claude chat, see the [installation guide](Installation.md).
 
-```sh
-claude --plugin-dir ./flow-nodes
-```
+## Try it
 
-Then invoke `/flow-nodes:flow-nodes-guide`, or ask a Flow Nodes question. To install through the repository marketplace instead:
+> Show me how to wire a slider to control an image’s blur.
 
-```sh
-claude plugin marketplace add .
-claude plugin install flow-nodes@flow-nodes
-```
+The plugin provides step-by-step guidance. It doesn’t connect to your running app or edit your flow. On Mac you can use the [MCP](https://flownodes.app/docs/ai/mcp) for AI assisted editing.
 
-For ZIP downloads and chat uploads, see the [installation guide](Installation.md).
-
-[MIT licensed](LICENSE) for the plugin only. The Flow Nodes app and app icons are excluded.
+[Changelog](Changelog.md) · [MIT license](LICENSE) for the plugin only. The Flow Nodes app and app icons are excluded.
